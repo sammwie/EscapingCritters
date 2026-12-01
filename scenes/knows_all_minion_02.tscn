@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/knows_all_minion.tscn" id="1_base"]
+[ext_resource type="SpriteFrames" path="res://art/characters/minion-02/minion_frames.tres" id="2_frames"]
+
+[node name="KnowsAllMinion02" instance=ExtResource("1_base")]
+
+[node name="AnimatedSprite2D" parent="." index="1"]
+sprite_frames = ExtResource("2_frames")
+animation = &"idle_south"

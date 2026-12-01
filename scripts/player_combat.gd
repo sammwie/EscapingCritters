@@ -20,6 +20,7 @@ signal attacked
 @export var dodge_speed := 210.0
 @export var dodge_time := 0.24
 @export var dodge_cooldown := 0.7
+@export var dodge_sound_enabled := true
 @export var hurt_invulnerable := 1.1
 
 const DIRS := ["east", "south-east", "south", "south-west", "west", "north-west", "north", "north-east"]
@@ -100,7 +101,8 @@ func _do_attack() -> void:
 
 func _do_dodge() -> void:
 	_dodge_cd = dodge_cooldown
-	SFX.play("dash")
+	if dodge_sound_enabled:
+		SFX.play("dash")
 	_dodge_t = dodge_time
 	var dir := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	_dodge_dir = dir.normalized() if dir != Vector2.ZERO else facing_vector()
@@ -129,9 +131,10 @@ func _physics_process(delta: float) -> void:
 
 ## Called by enemies. Does nothing while the player is dodging or recovering.
 func take_damage(amount: int, from_pos: Vector2) -> void:
-	if not enabled or _dead or _invuln > 0.0:
+	if not enabled or _dead or _invuln > 0.0 or amount <= 0 or hearts <= 0:
 		return
 	hearts = maxi(hearts - amount, 0)
+	SFX.play("hit")
 	hearts_changed.emit(hearts, max_hearts)
 	_invuln = hurt_invulnerable
 	var away := (player.global_position - from_pos).normalized()

@@ -7,6 +7,7 @@ extends Node2D
 const FONT_BOLD := preload("res://art/fonts/Silkscreen-Bold.ttf")
 const FONT_REG := preload("res://art/fonts/Silkscreen-Regular.ttf")
 const CREAM := Color(1, 0.972549, 0.9098039)
+const LEVEL_4 := "res://scenes/level4/lair.tscn"
 
 var _t := 0.0
 
@@ -52,6 +53,6 @@ func _intro() -> void:
 	tw.tween_interval(3.0)
 	tw.tween_property(box, "modulate:a", 0.0, 1.0)
 	await tw.finished
-	layer.queue_free()
-	if player:
-		player.set_physics_process(true)
+	# Level 4 starts in Knows All's lair.
+	Level4Lair.visit = Level4Lair.Visit.OPENING
+	GameState.change_scene(LEVEL_4, "", 0.8)

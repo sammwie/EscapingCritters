@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue_line.gd" id="1_l"]
+[ext_resource type="Script" path="res://scripts/dialogue_data.gd" id="2_d"]
+
+[sub_resource type="Resource" id="Line_1"]
+script = ExtResource("1_l")
+speaker = "Knows All"
+text = "So the little critter finally stopped smiling."
+
+[sub_resource type="Resource" id="Line_2"]
+script = ExtResource("1_l")
+speaker = "Knows All"
+text = "Nobody leaves the village. Nobody."
+
+[sub_resource type="Resource" id="Line_3"]
+script = ExtResource("1_l")
+speaker = "You"
+text = "Let me out. Let all of us out."
+
+[sub_resource type="Resource" id="Line_4"]
+script = ExtResource("1_l")
+speaker = "Knows All"
+text = "Out? There is no out. There is only my maze."
+glitch = true
+
+[sub_resource type="Resource" id="Line_5"]
+script = ExtResource("1_l")
+speaker = "Knows All"
+text = "Run along. My little ones are hungry."
+glitch = true
+
+[resource]
+script = ExtResource("2_d")
+npc_id = "knows_all_lair"
+lines = Array[ExtResource("1_l")]([SubResource("Line_1"), SubResource("Line_2"), SubResource("Line_3"), SubResource("Line_4"), SubResource("Line_5")])
+repeat_lines = Array[ExtResource("1_l")]([SubResource("Line_1"), SubResource("Line_2"), SubResource("Line_3"), SubResource("Line_4"), SubResource("Line_5")])

@@ -37,6 +37,10 @@ var _in_intro := false
 var _owns_combat := true
 
 func begin(p_player: CharacterBody2D, p_boss: KnowsAllBoss, p_rect: Rect2) -> void:
+	var arriving_during_transition: bool = GameState.transition.busy
+	SFX.play_final_level_ambience()
+	get_parent().tree_exiting.connect(SFX.stop.bind("final_level_ambience"), CONNECT_ONE_SHOT)
+	SFX.play("level_3_done")
 	if intro_dialogue == null and ResourceLoader.exists(INTRO_PATH):
 		intro_dialogue = load(INTRO_PATH) as DialogueData
 	player = p_player
@@ -45,7 +49,8 @@ func begin(p_player: CharacterBody2D, p_boss: KnowsAllBoss, p_rect: Rect2) -> vo
 	_camera = player.get_node_or_null("Camera2D") as Camera2D
 	_build_fade()
 	player.set_physics_process(false)
-	await _fade_to(1.0, 0.45)
+	if not arriving_during_transition:
+		await _fade_to(1.0, 0.45)
 
 	_build_barrier()
 	_place_fighters()
@@ -61,6 +66,7 @@ func begin(p_player: CharacterBody2D, p_boss: KnowsAllBoss, p_rect: Rect2) -> vo
 		combat = PlayerCombat.new()
 		combat.name = "PlayerCombat"
 		combat.max_hearts = player_hearts
+	combat.dodge_sound_enabled = true
 	if GameState.has_method("has_item") and GameState.call("has_item", &"sword"):
 		combat.set("attack_damage", sword_damage)
 		combat.attack_reach += 8.0
@@ -80,9 +86,14 @@ func begin(p_player: CharacterBody2D, p_boss: KnowsAllBoss, p_rect: Rect2) -> vo
 	boss.phase_changed.connect(_on_phase_changed)
 	boss.defeated.connect(_on_boss_defeated)
 
-	await _fade_to(0.0, 0.5)
+	if arriving_during_transition:
+		if GameState.transition.busy:
+			await GameState.transition.finished
+	else:
+		await _fade_to(0.0, 0.5)
 	await boss.begin_intro(player)
 	await _play_intro_dialogue()
+	SFX.set_final_fight_music(true)
 	hud.show_boss("KNOWS ALL", boss.hp, boss.max_hp)
 	hud.set_boss_markers([boss.phase2_at, boss.phase3_at])
 	hud.flash_message("FIGHT!", 0.6)
@@ -227,6 +238,7 @@ func _on_boss_defeated(at: Vector2) -> void:
 	if _finished:
 		return
 	_finished = true
+	SFX.set_final_fight_music(false)
 	combat.disable()
 	hud.hide_all()
 	create_tween().tween_property(_fence, "modulate:a", 0.0, 1.0)
@@ -247,7 +259,10 @@ func _on_boss_defeated(at: Vector2) -> void:
 		combat.queue_free()
 	queue_free()
 	
-	## One-line way to start the fight from a level script:
+func _exit_tree() -> void:
+	SFX.set_final_fight_music(false)
+
+## One-line way to start the fight from a level script:
 ##   KnowsAllArena.start(self, player, Rect2(arena_top_left, arena_size), "res://path/to/ending.tscn")
 static func start(level: Node, p_player: CharacterBody2D, p_rect: Rect2, ending_path := "") -> KnowsAllArena:
 	var boss := KnowsAllBoss.new()

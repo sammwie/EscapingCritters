@@ -8,6 +8,7 @@ extends CharacterBody2D
 @export var walk_fps := 10.0
 ## 1.5 keeps pixels even at the camera's 4x zoom (1.5 x 4 = 6).
 @export var sprite_scale := 1.5
+@export var footstep_volume_db := 0.0
 
 const DIRS := ["east", "south-east", "south", "south-west", "west", "north-west", "north", "north-east"]
 
@@ -51,14 +52,19 @@ func _physics_process(_delta: float) -> void:
 		if indoor:
 			_step_timer -= _delta
 			if _step_timer <= 0.0:
-				SFX.play("indoor_left_foot" if _step_side else "indoor_right_foot")
+				_play_footstep("indoor_left_foot" if _step_side else "indoor_right_foot")
 				_step_side = not _step_side
 				_step_timer = 0.34
 		else:
 			_step_timer -= _delta
 			if _step_timer <= 0.0:
-				SFX.play("outdoor_footsteps")
+				_play_footstep("outdoor_footsteps")
 				_step_timer = 0.34
+
+func _play_footstep(sound_name: String) -> void:
+	var step := SFX.play(sound_name)
+	if step != null:
+		step.volume_db += footstep_volume_db
 
 func _play(kind: String) -> void:
 	var anim: String = kind + "_" + facing

@@ -9,8 +9,8 @@ extends Puzzle
 ## it without standing on a safe rock sinks the player.
 ## Safe rocks are random each time the level loads (randomize_each_visit),
 ## but stay fixed while the player retries, so the path can be learned.
-## Rocks are grouped into columns by x position (column_width), and every
-## column is guaranteed at least one safe rock. A failure sends the player
+## A safe chain of stones from `jump_off` to the goal is always guaranteed
+## (or, without jump_off, every column by x position gets a safe rock). A failure sends the player
 ## back to the start and restarts the puzzle.
 ## The player is kept inside `play_area` (match it to your Ground rectangle).
 ## A small instruction box (instructions_text) explains the controls and
@@ -42,6 +42,12 @@ extends Puzzle
 @export var ending_flicker := true
 @export var ending_show_time := 3.0
 @export var show_instructions := true
+## Optional: an (invisible) Polygon2D tracing the water. Used instead of
+## `water` when set, so the pond can be any shape. Leave bridges out of it.
+@export var water_shape: Polygon2D
+## Optional: where the player jumps off from (end of the bridge). Used to make
+## sure a safe path of stones always connects it to the goal.
+@export var jump_off: Node2D
 @export_multiline var instructions_text := "HOW TO CROSS\nArrow keys: aim at a stone\nSpace / Shift: jump to it\nWrong stones and water sink you\nReach the far bank to finish"
 @export_group("Story mode")
 @export var rigged_to_lose := false   # reach the far bank, then sink and lose anyway
@@ -228,15 +234,20 @@ func _physics_process(_delta: float) -> void:
 		return
 	# Show which rock a jump would hit.
 	_set_target(null if _goal_in_reach() else _find_target(_input_dir()))
-	if water == null:
-		return
-	var pond := Rect2(water.global_position, water.size)
-	if not pond.has_point(_player.global_position):
+	if not _in_water(_player.global_position):
 		return
 	if _standing_on_safe_rock():
 		_player.set_physics_process(false)  # locked on the rock: only hopping moves
 		return
 	_sink_player()
+
+func _in_water(at: Vector2) -> bool:
+	if water_shape != null:
+		var local := water_shape.global_transform.affine_inverse() * at
+		return Geometry2D.is_point_in_polygon(local, water_shape.polygon)
+	if water == null:
+		return false
+	return Rect2(water.global_position, water.size).has_point(at)
 
 func _standing_on_safe_rock() -> bool:
 	for r in _rocks:
@@ -276,10 +287,14 @@ func _assign_rocks() -> void:
 		rock.is_safe = rng.randf() < safe_ratio
 	_guarantee_a_path(rng)
 
-# Rocks are grouped into columns left to right by x position, and every
-# column gets at least one safe rock, so the pond can always be crossed.
+# Makes sure the pond can always be crossed. With `jump_off` and `goal` set,
+# a random chain of stones (each within jump_range of the next) from the
+# jump-off point to the goal is made safe. Otherwise rocks are grouped into
+# columns left to right by x position and every column gets a safe rock.
 func _guarantee_a_path(rng: RandomNumberGenerator) -> void:
 	if _rocks.is_empty():
+		return
+	if jump_off != null and goal != null and _guarantee_reachable_path(rng):
 		return
 	var min_x := INF
 	for rock in _rocks:
@@ -298,6 +313,35 @@ func _guarantee_a_path(rng: RandomNumberGenerator) -> void:
 				any_safe = true
 		if not any_safe:
 			group[rng.randi() % group.size()].is_safe = true
+
+func _guarantee_reachable_path(rng: RandomNumberGenerator) -> bool:
+	var start := jump_off.global_position
+	var end := goal.global_position
+	# Random depth-first search from the jump-off point to the goal.
+	var order := _rocks.duplicate()
+	var visited := {}
+	var stack := [[start, []]]
+	while not stack.is_empty():
+		var item: Array = stack.pop_back()
+		var at: Vector2 = item[0]
+		var path: Array = item[1]
+		if at.distance_to(end) <= jump_range and not path.is_empty():
+			for rock in path:
+				rock.is_safe = true
+			return true
+		# shuffle so the safe route is different each time
+		for i in range(order.size() - 1, 0, -1):
+			var j := rng.randi_range(0, i)
+			var tmp = order[i]
+			order[i] = order[j]
+			order[j] = tmp
+		for rock in order:
+			if visited.has(rock) or at.distance_to(rock.global_position) > jump_range:
+				continue
+			visited[rock] = true
+			stack.append([rock.global_position, path + [rock]])
+	push_warning("PuddlePuzzle: no chain of stones reaches the goal within jump_range.")
+	return false
 
 func _on_reset() -> void:
 	if reshuffle_every_attempt:
