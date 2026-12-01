@@ -3,7 +3,7 @@ extends Node
 
 const SOUNDS := {
 	"jump": "jump_sound.mp3",
-	"dash": "horror_wind_scary_search_minigame.mp3",
+	"dash": "dash.wav",
 	"outdoor_footsteps": "outdoor_footstep.mp3",
 	"indoor_left_foot": "indoor_left_foot.mp3",
 	"indoor_right_foot": "indoor_right_foot.mp3",
@@ -21,6 +21,13 @@ const SOUNDS := {
 	"butcher_speaking": "butcher_when_talking.mp3",
 	"butcher_death": "butcher_death_grunt.mp3",
 	"fight_butcher": "fight_butcher.mp3",
+	"knowsall_grunt": "knowsall_grunt.mp3",
+	"knowsall_talk": "knowsall_talk.wav",
+	"knowsall_death": "knowsall_death.mp3",
+	"final_fight": "final_fight.mp3",
+	"final_level_ambience": "final_level_ambience.wav",
+	"hit": "Fire 3.mp3",
+	"hit_minion": "hit_minion.wav",
 	"cat_1": "cat_meow_1.mp3",
 	"cat_2": "cat_meow_2.mp3",
 	"chicken_coop": "chicken_coop.mp3",
@@ -60,6 +67,7 @@ var _nightfall_gain := 1.0
 var _quiet_night_sfx := false
 var _indoor_music := false
 var _wall_squeeze_active := false
+var _final_fight_active := false
 
 func _ready() -> void:
 	_ambience_bus = _ensure_bus("Ambience")
@@ -76,7 +84,7 @@ func play(sound_name: String, loop := false, start_offset := 0.0) -> AudioStream
 		return null
 	var player := AudioStreamPlayer.new()
 	player.stream = stream
-	player.bus = "Music" if sound_name in ["cozy_level_1", "opening_music"] else "Ambience" if _is_ambience(sound_name) else "SFX"
+	player.bus = "Music" if sound_name in ["cozy_level_1", "opening_music", "final_fight"] else "Ambience" if _is_ambience(sound_name) else "SFX"
 	if sound_name == "outdoor_footsteps":
 		player.volume_db = -5.0
 	elif sound_name == "opening_music":
@@ -97,11 +105,19 @@ func play(sound_name: String, loop := false, start_offset := 0.0) -> AudioStream
 		player.volume_db = -5.0
 	elif sound_name == "day3_ambience":
 		player.volume_db = -12.0
+	elif sound_name == "final_level_ambience":
+		player.volume_db = -12.0
 	elif sound_name in ["chicken_coop", "chicken_coop_outside"]:
 		player.volume_db = -7.0 if GameState.current_level == 2 else 5.0
 		if sound_name == "chicken_coop_outside":
 			player.volume_db -= 16.0
-	elif sound_name in ["butcher_charge", "butcher_hit", "butcher_speaking", "butcher_death"]:
+	elif sound_name == "butcher_charge":
+		player.volume_db = 11.0
+	elif sound_name == "hit":
+		player.volume_db = 6.0
+	elif sound_name == "dash":
+		player.volume_db = 5.0
+	elif sound_name in ["butcher_hit", "butcher_speaking", "butcher_death"]:
 		player.volume_db = 8.0
 	elif sound_name == "horror_2":
 		player.volume_db = -5.0
@@ -111,7 +127,13 @@ func play(sound_name: String, loop := false, start_offset := 0.0) -> AudioStream
 		"outdoor_footsteps", "indoor_left_foot", "indoor_right_foot", "dialogue", "dialogue_loop",
 	]:
 		player.volume_db -= 4.0
-	player.stream.loop = loop
+	if stream is AudioStreamWAV:
+		stream.loop_mode = AudioStreamWAV.LOOP_FORWARD if loop else AudioStreamWAV.LOOP_DISABLED
+		if loop:
+			stream.loop_begin = 0
+			stream.loop_end = roundi(stream.get_length() * stream.mix_rate)
+	else:
+		stream.loop = loop
 	add_child(player)
 	player.play(start_offset)
 	if loop:
@@ -188,11 +210,35 @@ func set_fight_mix() -> void:
 	_ambience_fraction = BUTCHER_AMBIENCE_FRACTION
 	_update_mix_buses()
 
+func stop_ambience() -> void:
+	_ambience_fraction = 0.0
+	for sound_name in _loops.keys():
+		if _is_ambience(sound_name):
+			stop(sound_name)
+	_update_mix_buses()
+
+func set_final_fight_music(active: bool) -> void:
+	_final_fight_active = active
+	if active:
+		stop("cozy_level_1")
+		stop("opening_music")
+		play("final_fight", true)
+	else:
+		stop("final_fight")
+	_update_mix_buses()
+
+func play_final_level_ambience() -> void:
+	stop_ambience()
+	_ambience_fraction = 1.0
+	_nightfall_gain = 1.0
+	_update_mix_buses()
+	play("final_level_ambience", true)
+
 func set_sfx_volume() -> void:
 	_update_mix_buses()
 
 func _update_mix_buses() -> void:
-	var music_level := float(GameSettings.get_value("music")) * _music_fraction
+	var music_level := float(GameSettings.get_value("music")) * (1.0 if _final_fight_active else _music_fraction)
 	var indoor_multiplier := 0.56 if _indoor_music else 1.0
 	var music_index := _ensure_bus("Music")
 	var music_volume := music_level * indoor_multiplier * _nightfall_gain
@@ -216,7 +262,7 @@ func _ensure_bus(bus_name: String) -> int:
 	return bus_index
 
 func _is_ambience(sound_name: String) -> bool:
-	return sound_name in STORY_AMBIENCE or sound_name in ["pond_ambience", "horror_wind", "pond_water", "pond_crossing"]
+	return sound_name in STORY_AMBIENCE or sound_name in ["pond_ambience", "horror_wind", "pond_water", "pond_crossing", "final_level_ambience"]
 
 func stop(sound_name: String) -> void:
 	var player := _loops.get(sound_name) as AudioStreamPlayer

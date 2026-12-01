@@ -20,6 +20,8 @@ func _ready() -> void:
 func _on_line_shown(speaker: String, text: String) -> void:
 	if speaker.to_lower().contains("butcher"):
 		SFX.play("butcher_speaking", false, 0.24)
+	elif speaker.to_lower().replace(" ", "").contains("knowsall"):
+		SFX.play("knowsall_talk")
 	panel.show()
 	speaker_label.text = speaker
 	text_label.text = text

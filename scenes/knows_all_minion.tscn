@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/knows_all_minion.gd" id="1_ai"]
+[ext_resource type="SpriteFrames" path="res://art/characters/minion-01/minion_frames.tres" id="2_frames"]
+
+[sub_resource type="CircleShape2D" id="BodyShape"]
+radius = 7.0
+
+[node name="KnowsAllMinion" type="CharacterBody2D"]
+collision_layer = 8
+collision_mask = 1
+motion_mode = 1
+script = ExtResource("1_ai")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("BodyShape")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -8)
+scale = Vector2(1.5, 1.5)
+texture_filter = 1
+sprite_frames = ExtResource("2_frames")
+animation = &"idle_south"
