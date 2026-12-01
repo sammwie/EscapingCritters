@@ -212,6 +212,6 @@ func _run() -> void:
 	p = player()
 	check(p.is_physics_processing(), "player can move again after the win")
 	await walk_to(Vector2(592, 144), 32.0, grid_cols, grid_rows, lair_solid(lair, false), 30.0)
-	check(await wait_scene("credits", 12.0), "walking through the open vault gate reaches the ending")
+	check(await wait_scene("credits", 60.0), "walking through the open vault gate plays the ending text, then the credits")
 	print("RESULT passes=%d fails=%d" % [passes, fails])
 	get_tree().quit(1 if fails else 0)

@@ -132,6 +132,7 @@ shape = SubResource("RectangleShape2D_goal")
 [node name="Player" parent="." instance=ExtResource("3_2l3aq")]
 position = Vector2(512, 640)
 sprite_scale = 3.0
+speed = 140.0
 
 [node name="Camera2D" type="Camera2D" parent="Player"]
 zoom = Vector2(2, 2)

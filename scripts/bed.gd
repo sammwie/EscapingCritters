@@ -13,8 +13,41 @@ var _sleeping := false
 func _ready() -> void:
 	prompt_text = "Sleep"
 
+## Sleeping only works when the story says to go to bed:
+##   Level 1 after planting and watering, Level 2's evening after the
+##   delivery, and Level 3 after the Butcher's note.
+static func can_sleep() -> bool:
+	if Level1Quest.stage == Level1Quest.Stage.SLEEP:
+		return true
+	if Level1Quest.stage == Level1Quest.Stage.DONE and \
+			(Level2Quest.stage == Level2Quest.Stage.INACTIVE or Level2Quest.stage == Level2Quest.Stage.EVENING):
+		return true
+	if Level3Quest.stage == Level3Quest.Stage.GO_TO_BED:
+		return true
+	return false
+
+func _not_tired() -> void:
+	if Dialogue.active:
+		return
+	var data := DialogueData.new()
+	data.npc_id = "bed_not_tired"
+	var line := DialogueLine.new()
+	line.speaker = "You"
+	line.text = "(I can't sleep yet. There's still something I need to do.)"
+	data.lines.append(line)
+	data.repeat_lines.append(line)
+	Dialogue.start(data)
+
 func _on_interact(by: Node) -> void:
+	# Like NPCs and signs: pressing E while the "can't sleep" line is up
+	# moves past it.
+	if Dialogue.active:
+		Dialogue.request_advance()
+		return
 	if _sleeping:
+		return
+	if not can_sleep():
+		_not_tired()
 		return
 	_sleeping = true
 	enabled = false
