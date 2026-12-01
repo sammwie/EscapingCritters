@@ -48,18 +48,21 @@ func _build_overlay() -> void:
 	add_child(overlay)
 
 	bg = ColorRect.new()
-	bg.color = Color(0, 0, 0, 1)
+	bg.color = Color(0.03, 0.03, 0.06, 1)
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	overlay.add_child(bg)
 
 	label = Label.new()
 	label.set_anchors_preset(Control.PRESET_CENTER)
+	# Same look as the story's other black-screen text (Level 3 nightfall).
+	label.add_theme_font_override("font", Level3Quest.FONT_REG)
 	label.add_theme_font_size_override("font_size", 28)
-	label.add_theme_color_override("font_color", Color(1, 1, 1, 1))
+	label.add_theme_color_override("font_color", Level3Quest.CREAM)
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	label.custom_minimum_size = Vector2(800, 100)
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.custom_minimum_size = Vector2(1400, 160)
 	label.position = -label.custom_minimum_size / 2
 	label.modulate.a = 0.0
 	overlay.add_child(label)

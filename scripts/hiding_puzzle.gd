@@ -66,8 +66,10 @@ func _on_spotted() -> void:
 	fail()
 	_label.text = caught_text
 	_label.visible = true
+	_label.modulate.a = 0.0
 	var tw := create_tween()
 	tw.tween_property(_fade_rect, "color:a", 1.0, fade_time)
+	tw.tween_property(_label, "modulate:a", 1.0, 0.6)
 	await tw.finished
 	await get_tree().create_timer(caught_delay).timeout
 	get_tree().call_group("hiding_spot", "release")
@@ -78,6 +80,9 @@ func _on_spotted() -> void:
 		_player.set_meta("hidden", false)
 		_player.set_physics_process(true)
 	reset()
+	var tw_text := create_tween()
+	tw_text.tween_property(_label, "modulate:a", 0.0, 0.6)
+	await tw_text.finished
 	_label.visible = false
 	var tw2 := create_tween()
 	tw2.tween_property(_fade_rect, "color:a", 0.0, fade_time)
@@ -89,7 +94,7 @@ func _build_overlay() -> void:
 	_layer.layer = 100
 	add_child(_layer)
 	_fade_rect = ColorRect.new()
-	_fade_rect.color = Color(0, 0, 0, 0)
+	_fade_rect.color = Color(0.03, 0.03, 0.06, 0.0)
 	_fade_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_fade_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_layer.add_child(_fade_rect)
@@ -99,4 +104,9 @@ func _build_overlay() -> void:
 	_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	# Same look as the story's black-screen text (Level 3 nightfall).
+	_label.add_theme_font_override("font", Level3Quest.FONT_REG)
+	_label.add_theme_font_size_override("font_size", 28)
+	_label.add_theme_color_override("font_color", Level3Quest.CREAM)
 	_layer.add_child(_label)

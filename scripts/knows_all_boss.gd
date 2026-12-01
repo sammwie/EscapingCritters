@@ -191,23 +191,26 @@ func _physics_process(delta: float) -> void:
 	queue_redraw()
 
 func _tele() -> float:
-	return [0.95, 0.8, 0.65][phase - 1]
+	return [0.85, 0.7, 0.58][phase - 1]
 
+## Rest between attacks. Kept short so the fight stays busy.
 func _pause() -> float:
 	match phase:
 		1:
-			return randf_range(1.8, 2.4)
+			return randf_range(1.0, 1.4)
 		2:
-			return randf_range(1.3, 1.8)
-	return randf_range(0.9, 1.3)
+			return randf_range(0.7, 1.0)
+	return randf_range(0.45, 0.7)
 
+## Attack mix per phase. Most attacks put several tentacles down at once
+## (volley, cross, lanes) instead of a single line.
 func _options_for_phase() -> Array:
 	match phase:
 		1:
-			return ["slam", "slam", "slam2"]
+			return ["slam2", "volley3", "volley3", "bar", "bars"]
 		2:
-			return ["slam2", "slam3", "bar", "bar"]
-	return ["slam3", "slam4", "bars", "ring", "ring"]
+			return ["volley4", "volley4", "cross", "lanes", "slam3", "bars"]
+	return ["volley5", "cross", "lanes", "lanes", "ring", "ring_volley", "slam4"]
 
 func _alive(id: int) -> bool:
 	return id == _attack_id and mode == Mode.FIGHT and is_instance_valid(target)
@@ -236,6 +239,19 @@ func _start_attack() -> void:
 			await _atk_bars(id, 2, 0.6)
 		"ring":
 			await _atk_ring(id)
+		"volley3":
+			await _atk_volley(id, 3)
+		"volley4":
+			await _atk_volley(id, 4)
+		"volley5":
+			await _atk_volley(id, 5)
+		"cross":
+			await _atk_cross(id)
+		"lanes":
+			await _atk_lanes(id)
+		"ring_volley":
+			_atk_volley(id, 3)
+			await _atk_ring(id)
 	if id == _attack_id:
 		_busy = false
 		_cooldown = _pause()
@@ -257,6 +273,49 @@ func _atk_bars(id: int, count: int, gap: float) -> void:
 		if not await _wait(id, gap):
 			return
 	await _wait(id, _tele() + 0.4)
+
+## Several tentacles slam at once: one on the player, the rest around them,
+## so you have to read the gaps instead of just stepping sideways.
+func _atk_volley(id: int, count: int) -> void:
+	var center := target.global_position
+	var base := randf() * TAU
+	KnowsAllTentacle.slam(get_parent(), global_position, center, target, _tele())
+	for i in count - 1:
+		var a := base + i * TAU / float(count - 1)
+		var at := center + Vector2.from_angle(a) * randf_range(40.0, 56.0)
+		at = at.clamp(arena.position + Vector2(16, 16), arena.end - Vector2(16, 16))
+		KnowsAllTentacle.slam(get_parent(), global_position, at, target, _tele())
+	await _wait(id, _tele() + 0.4)
+
+## A horizontal and a vertical bar through the player at the same time.
+func _atk_cross(id: int) -> void:
+	_spawn_bar(true)
+	_spawn_bar(false)
+	await _wait(id, _tele() + 0.4)
+
+## The arena is split into lanes and every lane but one fills with
+## tentacles at once. Find the open lane.
+func _atk_lanes(id: int) -> void:
+	var horizontal := randf() < 0.5
+	var length := arena.size.y if horizontal else arena.size.x
+	var lanes := clampi(int(length / 48.0), 4, 8)
+	var lane := length / lanes
+	# The open lane is the player's own lane or the one next to it, so it
+	# can always be reached before the tentacles land.
+	var along := (target.global_position.y - arena.position.y) if horizontal \
+		else (target.global_position.x - arena.position.x)
+	var mine := clampi(int(along / lane), 0, lanes - 1)
+	var open := clampi(mine + randi_range(-1, 1), 0, lanes - 1)
+	for i in lanes:
+		if i == open:
+			continue
+		var rect: Rect2
+		if horizontal:
+			rect = Rect2(arena.position.x, arena.position.y + i * lane, arena.size.x, lane)
+		else:
+			rect = Rect2(arena.position.x + i * lane, arena.position.y, lane, arena.size.y)
+		KnowsAllTentacle.bar(get_parent(), global_position, rect, target, _tele() + 0.15)
+	await _wait(id, _tele() + 0.55)
 
 func _spawn_bar(horizontal: bool) -> void:
 	var thick := 22.0

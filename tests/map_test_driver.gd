@@ -96,15 +96,18 @@ func _run() -> void:
 		check(ok, "%s can be walked up to" % n)
 	check(can_reach(grid, Vector2(256, 640)), "bridge over the pond walkable")
 	check(not can_reach(grid, Vector2(180, 640)), "pond water blocked")
-	check(not can_reach(grid, Vector2(90, 200)), "inside the farm fence blocked")
-	# Farm plots reachable from outside the fence (Interactor radius 24 + plot half 8).
+	# The farm fence has a gap in the top (x 90-118), so the field is reachable
+	# through it, but the fence itself is still solid either side of the gap.
+	check(can_reach(grid, Vector2(90, 200)), "inside the farm fence reachable through the gap")
+	check(not can_reach(grid, Vector2(60, 166)) and not can_reach(grid, Vector2(130, 166)), "farm fence solid either side of the gap")
+	# Farm plots can be walked up to (Interactor radius 24 + plot half 8).
 	for plot in scene().get_node("Farm").get_children():
 		var ok := false
 		for cell in grid:
 			if (Vector2(cell) * 4.0).distance_to(plot.global_position) < 30.0:
 				ok = true
 				break
-		check(ok, "%s reachable from outside the fence" % plot.name)
+		check(ok, "%s can be walked up to" % plot.name)
 
 	# Round trip through every door.
 	for pair in [["HouseDoor", "Spawn_house_outside"], ["BakeryDoor", "Spawn_bakery_outside"], ["TownhallDoor", "Spawn_townhall_outside"], ["ButcherDoor", "Spawn_butcher_outside"], ["CoopDoor", "Spawn_coop_outside"]]:
