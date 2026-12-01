@@ -6,43 +6,58 @@
 [sub_resource type="Resource" id="Line_1"]
 script = ExtResource("1_l")
 speaker = "Knows All"
-text = "You made it through my maze. I'm almost impressed."
+text = "I know about the pond. I know about Mochi. I know everything that happens in Hollowbrook."
+glitch = true
 
 [sub_resource type="Resource" id="Line_2"]
 script = ExtResource("1_l")
 speaker = "Knows All"
-text = "I know every wall of this place. I know every step you took."
+text = "You crawled through every corridor. Past every little one of mine. And still you stand."
+glitch = false
 
 [sub_resource type="Resource" id="Line_3"]
 script = ExtResource("1_l")
-speaker = "Knows All"
-text = "I know about the pond. I know about Mochi."
-glitch = true
+speaker = "You"
+text = "Why are you doing this?"
+glitch = false
 
 [sub_resource type="Resource" id="Line_4"]
 script = ExtResource("1_l")
-speaker = "You"
-text = "Why are you doing this to everyone?"
+speaker = "Knows All"
+text = "Why? ...Because I wanted something to love."
+glitch = false
 
 [sub_resource type="Resource" id="Line_5"]
 script = ExtResource("1_l")
 speaker = "Knows All"
-text = "Because someone has to keep the village smiling."
+text = "Something... other than myself."
 glitch = true
 
 [sub_resource type="Resource" id="Line_6"]
 script = ExtResource("1_l")
 speaker = "You"
-text = "Then I'm ending this."
+text = "But you can't take it out on innocent people."
+glitch = false
 
 [sub_resource type="Resource" id="Line_7"]
 script = ExtResource("1_l")
 speaker = "Knows All"
-text = "...You can try."
+text = "Innocent? Then tell me, little critter... who is going to stop me?"
+glitch = false
+
+[sub_resource type="Resource" id="Line_8"]
+script = ExtResource("1_l")
+speaker = "You"
+text = "I will."
+glitch = false
+
+[sub_resource type="Resource" id="Line_9"]
+script = ExtResource("1_l")
+speaker = "Knows All"
+text = "I'd like to see you try."
 glitch = true
 
 [resource]
 script = ExtResource("2_d")
 npc_id = "knows_all_intro"
-lines = Array[ExtResource("1_l")]([SubResource("Line_1"), SubResource("Line_2"), SubResource("Line_3"), SubResource("Line_4"), SubResource("Line_5"), SubResource("Line_6"), SubResource("Line_7")])
-repeat_lines = Array[ExtResource("1_l")]([SubResource("Line_1"), SubResource("Line_2"), SubResource("Line_3"), SubResource("Line_4"), SubResource("Line_5"), SubResource("Line_6"), SubResource("Line_7")])
+lines = Array[ExtResource("1_l")]([SubResource("Line_1"), SubResource("Line_2"), SubResource("Line_3"), SubResource("Line_4"), SubResource("Line_5"), SubResource("Line_6"), SubResource("Line_7"), SubResource("Line_8"), SubResource("Line_9")])

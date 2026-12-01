@@ -41,6 +41,8 @@ var _arena_rect := Rect2()
 
 
 func _ready() -> void:
+	GameState.set_flag("pond_lost", true)
+	SFX.play("level_3_done")
 	_build_maze()
 	_build_arena_floor()
 	_spawn_player()
