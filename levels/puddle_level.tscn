@@ -6,82 +6,144 @@
 [ext_resource type="PackedScene" uid="uid://cua0xve748asr" path="res://scenes/interact_prompt.tscn" id="4_idtqy"]
 [ext_resource type="PackedScene" uid="uid://btddjwtj7riu" path="res://scenes/glitch_overlay.tscn" id="5_rnrjf"]
 [ext_resource type="Script" path="res://scripts/level3_quest.gd" id="6_l3quest"]
+[ext_resource type="Texture2D" path="res://art/maps/pond_puzzle_day_2x.png" id="7_map"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_etr18"]
-size = Vector2(40, 120)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_goal"]
+size = Vector2(56, 48)
 
-[node name="PuddleTest" type="Node2D" unique_id=555057888]
+[node name="PuddleTest" type="Node2D"]
 
-[node name="PuddlePuzzle" type="Node" parent="." unique_id=779759993 node_paths=PackedStringArray("rocks_parent", "goal", "water")]
+[node name="Map" type="Sprite2D" parent="."]
+z_index = -10
+texture_filter = 1
+texture = ExtResource("7_map")
+centered = false
+
+[node name="WaterShape" type="Polygon2D" parent="."]
+visible = false
+z_index = -9
+color = Color(0.2, 0.6, 1, 0.35)
+polygon = PackedVector2Array(360, 232, 484, 232, 484, 256, 544, 256, 544, 232, 692, 232, 692, 264, 760, 264, 760, 504, 664, 504, 664, 568, 544, 568, 544, 512, 484, 512, 484, 568, 328, 568, 328, 504, 264, 504, 264, 300, 360, 300)
+
+[node name="PondEdge" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="PondEdge"]
+polygon = PackedVector2Array(360, 232, 484, 232, 484, 256, 544, 256, 544, 232, 692, 232, 692, 264, 760, 264, 760, 504, 664, 504, 664, 568, 544, 568, 544, 512, 484, 512, 484, 568, 328, 568, 328, 504, 264, 504, 264, 300, 360, 300)
+
+[node name="PuddlePuzzle" type="Node" parent="." node_paths=PackedStringArray("rocks_parent", "goal", "water_shape", "jump_off")]
 script = ExtResource("1_jnjjb")
 rocks_parent = NodePath("../Rocks")
 goal = NodePath("../Goal")
-water = NodePath("../Water")
+water_shape = NodePath("../WaterShape")
+jump_off = NodePath("../JumpOff")
+play_area = Rect2(280, 150, 460, 530)
+jump_range = 110.0
+standing_radius = 16.0
+instructions_text = "HOW TO CROSS\nArrow keys: aim at a stone\nSpace / Shift: jump to it\nWrong stones sink you\nReach the far bridge to finish"
 rigged_to_lose = true
 lose_scene_path = "res://scenes/maps/knows_all.tscn"
 
-[node name="Rocks" type="Node2D" parent="." unique_id=1441567082]
+[node name="JumpOff" type="Marker2D" parent="."]
+position = Vector2(512, 520)
 
-[node name="Rock" parent="Rocks" unique_id=897940141 instance=ExtResource("2_rnrjf")]
-position = Vector2(385, 250)
+[node name="Rocks" type="Node2D" parent="."]
 
-[node name="Rock2" parent="Rocks" unique_id=344011015 instance=ExtResource("2_rnrjf")]
-position = Vector2(392, 335)
+[node name="Rock" parent="Rocks" instance=ExtResource("2_rnrjf")]
+position = Vector2(399, 303)
+hop_height = 36.0
+radius = 9.0
+painted = true
 
-[node name="Rock3" parent="Rocks" unique_id=1021681482 instance=ExtResource("2_rnrjf")]
-position = Vector2(455, 215)
+[node name="Rock2" parent="Rocks" instance=ExtResource("2_rnrjf")]
+position = Vector2(495, 303)
+hop_height = 36.0
+radius = 9.0
+painted = true
 
-[node name="Rock4" parent="Rocks" unique_id=1264647258 instance=ExtResource("2_rnrjf")]
-position = Vector2(462, 305)
+[node name="Rock3" parent="Rocks" instance=ExtResource("2_rnrjf")]
+position = Vector2(591, 303)
+hop_height = 36.0
+radius = 9.0
+painted = true
 
-[node name="Rock5" parent="Rocks" unique_id=1511660153 instance=ExtResource("2_rnrjf")]
-position = Vector2(525, 265)
+[node name="Rock4" parent="Rocks" instance=ExtResource("2_rnrjf")]
+position = Vector2(431, 367)
+hop_height = 36.0
+radius = 9.0
+painted = true
 
-[node name="Rock6" parent="Rocks" unique_id=511978176 instance=ExtResource("2_rnrjf")]
-position = Vector2(520, 350)
+[node name="Rock5" parent="Rocks" instance=ExtResource("2_rnrjf")]
+position = Vector2(527, 367)
+hop_height = 36.0
+radius = 9.0
+painted = true
 
-[node name="Rock7" parent="Rocks" unique_id=1129168538 instance=ExtResource("2_rnrjf")]
-position = Vector2(595, 225)
+[node name="Rock6" parent="Rocks" instance=ExtResource("2_rnrjf")]
+position = Vector2(623, 367)
+hop_height = 36.0
+radius = 9.0
+painted = true
 
-[node name="Rock8" parent="Rocks" unique_id=1569552864 instance=ExtResource("2_rnrjf")]
-position = Vector2(600, 320)
+[node name="Rock7" parent="Rocks" instance=ExtResource("2_rnrjf")]
+position = Vector2(399, 431)
+hop_height = 36.0
+radius = 9.0
+painted = true
 
-[node name="Goal" type="Area2D" parent="." unique_id=1970424417]
-position = Vector2(700, 300)
+[node name="Rock8" parent="Rocks" instance=ExtResource("2_rnrjf")]
+position = Vector2(495, 431)
+hop_height = 36.0
+radius = 9.0
+painted = true
+
+[node name="Rock9" parent="Rocks" instance=ExtResource("2_rnrjf")]
+position = Vector2(591, 431)
+hop_height = 36.0
+radius = 9.0
+painted = true
+
+[node name="Rock10" parent="Rocks" instance=ExtResource("2_rnrjf")]
+position = Vector2(431, 495)
+hop_height = 36.0
+radius = 9.0
+painted = true
+
+[node name="Rock11" parent="Rocks" instance=ExtResource("2_rnrjf")]
+position = Vector2(527, 495)
+hop_height = 36.0
+radius = 9.0
+painted = true
+
+[node name="Rock12" parent="Rocks" instance=ExtResource("2_rnrjf")]
+position = Vector2(623, 495)
+hop_height = 36.0
+radius = 9.0
+painted = true
+
+[node name="Goal" type="Area2D" parent="."]
+position = Vector2(512, 232)
+collision_layer = 0
 collision_mask = 4
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Goal" unique_id=410239774]
-light_mask = 4
-visibility_layer = 0
-shape = SubResource("RectangleShape2D_etr18")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Goal"]
+shape = SubResource("RectangleShape2D_goal")
 
-[node name="CanvasLayer" parent="Goal" unique_id=560165375 instance=ExtResource("5_rnrjf")]
+[node name="Player" parent="." instance=ExtResource("3_2l3aq")]
+position = Vector2(512, 640)
+sprite_scale = 3.0
 
-[node name="Player" parent="." unique_id=2047223457 instance=ExtResource("3_2l3aq")]
-position = Vector2(300, 300)
-
-[node name="Camera2D" type="Camera2D" parent="Player" unique_id=80499691]
+[node name="Camera2D" type="Camera2D" parent="Player"]
 zoom = Vector2(2, 2)
+limit_left = 0
+limit_top = 0
+limit_right = 1024
+limit_bottom = 768
+position_smoothing_enabled = true
 
-[node name="InteractPrompt" parent="." unique_id=1461623571 instance=ExtResource("4_idtqy")]
+[node name="InteractPrompt" parent="." instance=ExtResource("4_idtqy")]
 
-[node name="Ground" type="ColorRect" parent="." unique_id=2014319951]
-z_index = -10
-offset_left = -100.0
-offset_top = 100.0
-offset_right = 900.0
-offset_bottom = 500.0
-color = Color(0.4745098, 1, 0.24705882, 1)
-
-[node name="Water" type="ColorRect" parent="." unique_id=1174892344]
-z_index = -9
-offset_left = 350.0
-offset_top = 150.0
-offset_right = 640.0
-offset_bottom = 410.0
-color = Color(0.2138792, 0.75514585, 0.8681007, 1)
-
-[node name="CanvasLayer" parent="." unique_id=1462862614 instance=ExtResource("5_rnrjf")]
+[node name="CanvasLayer" parent="." instance=ExtResource("5_rnrjf")]
 
 [node name="Level3Quest" type="Node" parent="."]
 script = ExtResource("6_l3quest")

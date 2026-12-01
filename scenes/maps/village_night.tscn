@@ -102,7 +102,7 @@ script = ExtResource("4_bush")
 position = Vector2(120, 136)
 
 [node name="PondEntrance" type="Marker2D" parent="."]
-position = Vector2(256, 582)
+position = Vector2(256, 712)
 
 [node name="KnowsAllWatcher" type="Node2D" parent="."]
 position = Vector2(452, 646)
