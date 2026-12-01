@@ -11,7 +11,7 @@ const VILLAGE := "res://scenes/test_main.tscn"
 const VILLAGE_DAY3 := "res://scenes/maps/village_day3.tscn"   # the changed day-time map
 const VILLAGE_NIGHT := "res://scenes/maps/village_night.tscn" # the night-time map (hiding puzzle)
 const POND := "res://levels/puddle_level.tscn"
-const KNOWS_ALL := "res://scenes/maps/knows_all.tscn"
+const KNOWS_ALL := "res://scenes/level_4.tscn"
 
 ## True for any path that means "the village", so doors can be rerouted.
 static func is_village(path: String) -> bool:
