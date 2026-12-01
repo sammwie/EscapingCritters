@@ -66,7 +66,7 @@ func _on_body_entered(body: Node) -> void:
 	SFX.play("item_pickup")
 	picked.emit(item_id)
 	var tw := create_tween().set_parallel(true)
-	tw.tween_property(self, "scale", Vector2.ONE * 1.8, 0.2)
+	tw.tween_property(self, "scale", scale * 1.8, 0.2)
 	tw.tween_property(self, "modulate:a", 0.0, 0.2)
 	tw.chain().tween_callback(queue_free)
 

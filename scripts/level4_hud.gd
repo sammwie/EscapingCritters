@@ -2,7 +2,8 @@ class_name Level4Hud
 extends CanvasLayer
 ## Level 4 HUD (Coder 1): a message banner at the top and the inventory in the
 ## bottom-left corner, in the same parchment and wood style as CombatHUD.
-## Also handles R = drink a blue potion (heals 2 hearts).
+## Also handles R = drink a blue potion (heals 2 hearts). In the maze, R only
+## restarts the scene after the player has died, so the two never clash.
 ##
 ## Add one to the level, then call toast("text").
 
@@ -50,7 +51,7 @@ func drink_blue_potion() -> bool:
 		toast("No blue potions.", 1.5)
 		return false
 	var combat := _player_combat()
-	if combat == null:
+	if combat == null or not combat.enabled or combat.hearts <= 0:
 		return false
 	if combat.hearts >= combat.max_hearts:
 		toast("You're already at full health.", 1.5)
@@ -91,7 +92,7 @@ func _build() -> void:
 
 	_toast = Label.new()
 	_toast.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
-	_toast.position.y = 96
+	_toast.position.y = 150
 	_toast.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	_toast.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_toast.add_theme_font_override("font", FONT_BOLD)

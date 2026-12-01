@@ -11,6 +11,9 @@ extends LyingObject
 @export var hop_time := 0.35
 @export var hop_height := 22.0
 @export var radius := 13.0
+## The stone is already painted on the map: only draw the aim ring and the
+## safe / sinking colour, not a whole stone.
+@export var painted := false
 
 var tested := false
 var targeted := false:
@@ -43,6 +46,15 @@ func _draw() -> void:
 			body = Color("1d2b4a")
 			rim = Color("101a30")
 			top = Color("2a3d66")
+	if painted:
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2(1.35, 1.0))
+		if tested:
+			draw_circle(Vector2.ZERO, radius, Color(body, 0.85))
+			draw_circle(Vector2(-radius * 0.2, -radius * 0.3), radius * 0.5, Color(top, 0.85))
+		if targeted and not tested:
+			draw_arc(Vector2.ZERO, radius + 6.0, 0.0, TAU, 32, Color.WHITE, 2.5)
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+		return
 	draw_set_transform(Vector2(0, 2), 0.0, Vector2(_squash, 1.0))
 	draw_arc(Vector2.ZERO, r + 4.0, 0.0, TAU, 28, Color(0.75, 0.92, 1.0, 0.55), 1.5)  # water ripple
 	draw_circle(Vector2.ZERO, r + 1.5, rim)

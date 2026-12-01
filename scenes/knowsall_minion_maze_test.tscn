@@ -955,7 +955,7 @@ mouse_filter = 2
 layout_mode = 2
 theme_override_fonts/font = ExtResource("12_font")
 theme_override_font_sizes/font_size = 18
-text = "Move  WASD / arrows\nAttack  Space / J    Dodge  Shift    Restart  R"
+text = "Move  WASD / arrows\nAttack  Space / J    Dodge  Shift    Heal  R"
 mouse_filter = 2
 
 [node name="Minimap" type="Control" parent="TestUI"]

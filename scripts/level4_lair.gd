@@ -5,7 +5,8 @@ extends Node2D
 ## The lair is visited twice:
 ##   OPENING  The player starts in the entry room and walks in. Crossing the
 ##            Boss_Trigger makes Knows All talk, grab the player with a
-##            tentacle and throw them into the maze (scenes/level4/maze.tscn).
+##            tentacle and throw them into Coder 3's maze
+##            (scenes/knowsall_minion_maze_test.tscn).
 ##   FIGHT    Coming back from the maze. Crossing the Boss_Trigger starts
 ##            Coder 2's fight with KnowsAllArena.start(...). After the win the
 ##            vault gate opens, and the Exit tile goes to `ending_scene_path`.
@@ -14,10 +15,13 @@ extends Node2D
 
 enum Visit { OPENING, FIGHT }
 
-const MAZE_SCENE := "res://scenes/level4/maze.tscn"
+const MAZE_SCENE := "res://scenes/knowsall_minion_maze_test.tscn" # Coder 3's maze
 const LAIR_DIALOGUE := "res://dialogues/knows_all_lair.tres"
-## The big room, in world pixels. The arena fences this in during the fight.
-const ARENA_RECT := Rect2(48, 144, 496, 336)
+## The map is drawn at 2x, like Nayah's maze and Aradhana's arena test.
+const WORLD_SCALE := 2.0
+## Where the fight is fenced in: the middle of the big room. Same box as
+## Aradhana's levels/knows_all_test.tscn, which her attacks are tuned for.
+const ARENA_RECT := Rect2(382, 484, 420, 280)
 
 ## Which visit this is. The maze sets FIGHT before coming back.
 static var visit := Visit.OPENING
@@ -25,8 +29,10 @@ static var visit := Visit.OPENING
 @export var force_fight := false
 @export_file("*.tscn") var ending_scene_path := "res://credits.tscn"
 @export var explore_zoom := 3.5
-## Zoomed out enough to see the whole room during the fight.
-@export var fight_zoom := 2.8
+## Same zoom as Aradhana's arena test, so the whole fight box is on screen.
+@export var fight_zoom := 3.0
+## Zoomed out during the opening so Knows All and the player both fit.
+@export var cutscene_zoom := 2.2
 
 var map: Level4Map
 var player: CharacterBody2D
@@ -51,10 +57,10 @@ func _ready() -> void:
 	map.name = "Map"
 	add_child(map)
 	move_child(map, 1)
-	map.build(Level4MapData.LAIR, "13", "2")
+	map.build(Level4MapData.LAIR, "13", "2", WORLD_SCALE)
 
 	player = get_node_or_null("Player") as CharacterBody2D
-	player.global_position = map.entity_pos("Player_Start", Vector2(296, 552))
+	player.global_position = map.entity_pos("Player_Start", Vector2(592, 1104))
 	player.set("facing", "north")
 	camera = player.get_node_or_null("Camera2D") as Camera2D
 	if camera:
@@ -67,7 +73,7 @@ func _ready() -> void:
 
 	boss_visual = KnowsAllBoss.new()
 	boss_visual.name = "KnowsAllIdle"
-	boss_visual.position = map.entity_pos("Boss", Vector2(296, 216))
+	boss_visual.position = map.entity_pos("Boss", Vector2(592, 432))
 	add_child(boss_visual)
 	boss_visual.target = player
 
@@ -106,11 +112,16 @@ func _opening_cutscene() -> void:
 	player.set_physics_process(false)
 	player.velocity = Vector2.ZERO
 	player.set("facing", "north")
-	# Pan up so Knows All and the player are both on screen.
-	if camera:
-		var mid := (boss_visual.global_position.y - player.global_position.y) / 2.0
-		create_tween().tween_property(camera, "offset", Vector2(0, mid), 0.8) \
+	# Knows All floats down toward the player, and the camera pulls back so
+	# both stay above the dialogue box.
+	var glide_to := player.global_position + Vector2(0, -230)
+	if boss_visual.global_position.y < glide_to.y:
+		create_tween().tween_property(boss_visual, "global_position", glide_to, 0.9) \
 			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	if camera:
+		var pan := create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		pan.tween_property(camera, "offset", Vector2(0, -110), 0.9)
+		pan.tween_property(camera, "zoom", Vector2.ONE * cutscene_zoom, 0.9)
 	await get_tree().create_timer(0.9).timeout
 
 	var data := load(LAIR_DIALOGUE) as DialogueData
@@ -137,7 +148,7 @@ func _opening_cutscene() -> void:
 	get_tree().call_group("glitch_overlay", "flicker", 0.5, 1.0)
 
 	# Reel the player in...
-	var held := boss_visual.global_position + Vector2(0, 40)
+	var held := boss_visual.global_position + Vector2(0, 80)
 	var reel := create_tween()
 	reel.tween_method(func(p: Vector2):
 		player.global_position = p
@@ -150,7 +161,7 @@ func _opening_cutscene() -> void:
 	SFX.play("dash")
 	var sprite := player.get_node_or_null("CritterSprite") as Node2D
 	var fling := create_tween().set_parallel(true)
-	var land := held + Vector2(0, -260)
+	var land := held + Vector2(0, -520)
 	fling.tween_method(func(p: Vector2):
 		player.global_position = p
 		tentacle.to = p, held, land, 0.7).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
@@ -161,7 +172,6 @@ func _opening_cutscene() -> void:
 	CameraShake.go(camera, 6.0, 0.6)
 	get_tree().call_group("glitch_overlay", "flicker", 0.8, 1.0)
 	await fling.finished
-	Level4Maze.fresh = true
 	GameState.change_scene(MAZE_SCENE, "", 0.6)
 
 
@@ -180,9 +190,12 @@ func _start_fight() -> void:
 
 func _spawn_heart_pickups() -> void:
 	await get_tree().create_timer(1.2).timeout
-	for e in map.entities("Health_Pickup"):
+	# The designers' Health_Pickup spots are outside the fight fence, so the
+	# hearts go in the four corners of the fight box instead.
+	var r := ARENA_RECT.grow(-36)
+	for at in [r.position, Vector2(r.end.x, r.position.y), Vector2(r.position.x, r.end.y), r.end]:
 		var h := _HeartPickup.new()
-		h.position = e.pos
+		h.position = at
 		add_child(h)
 
 
@@ -266,13 +279,13 @@ class _Tentacle extends Node2D:
 		var pts := PackedVector2Array()
 		for i in n + 1:
 			var f := float(i) / n
-			var wave := sin(f * 9.0 - _t * 14.0) * 6.0 * sin(f * PI)
+			var wave := sin(f * 9.0 - _t * 14.0) * 12.0 * sin(f * PI)
 			pts.append(from.lerp(tip, f) + side * wave)
 		for i in n:
-			var w := lerpf(9.0, 3.0, float(i) / n)
+			var w := lerpf(16.0, 5.0, float(i) / n)
 			draw_line(pts[i], pts[i + 1], Color(0.14, 0.06, 0.2), w + 2.0)
 			draw_line(pts[i], pts[i + 1], Color(0.45, 0.16, 0.6), w)
-		draw_circle(tip, 5.0, Color(0.62, 0.18, 0.78))
+		draw_circle(tip, 9.0, Color(0.62, 0.18, 0.78))
 
 
 ## A heart lying on the lair floor during the fight. +1 heart, once.
@@ -287,7 +300,7 @@ class _HeartPickup extends Area2D:
 		z_index = 3
 		var cs := CollisionShape2D.new()
 		var sh := CircleShape2D.new()
-		sh.radius = 10.0
+		sh.radius = 16.0
 		cs.shape = sh
 		add_child(cs)
 		body_entered.connect(_on_body)
@@ -299,11 +312,11 @@ class _HeartPickup extends Area2D:
 		queue_redraw()
 
 	func _draw() -> void:
-		var y := sin(_t * 3.0) * 2.0
-		draw_circle(Vector2(0, 5), 5.0, Color(0, 0, 0, 0.25))
-		draw_circle(Vector2(0, y), 9.0, Color(1, 0.3, 0.35, 0.2))
+		var y := sin(_t * 3.0) * 3.0
+		draw_circle(Vector2(0, 9), 8.0, Color(0, 0, 0, 0.25))
+		draw_circle(Vector2(0, y), 15.0, Color(1, 0.3, 0.35, 0.2))
 		if HEART and HEART.get_width() > 1:
-			var s := 12.0 / HEART.get_height()
+			var s := 20.0 / HEART.get_height()
 			var sz := HEART.get_size() * s
 			draw_texture_rect(HEART, Rect2(Vector2(0, y) - sz / 2.0, sz), false)
 		else:

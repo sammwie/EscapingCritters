@@ -7,6 +7,9 @@ extends Node2D
 ## used and stretched to fit, so it doesn't matter which file is the cave and
 ## which is the lab. If neither loads, the grid is drawn as simple shapes.
 ##
+## world_scale draws the map bigger: 2.0 matches Nayah's maze and Aradhana's
+## arena test, where the map pictures are used at their full 2x size.
+##
 ## Cells marked "door" (value 2 in the lair) get their own body so a gate can
 ## be opened with open_doors().
 
@@ -23,6 +26,7 @@ const FALLBACK_COLORS := {
 var data: Dictionary
 var cell := 16
 var size_px := Vector2.ZERO
+var world_scale := 1.0
 var picture: Sprite2D
 var _walls: StaticBody2D
 var _doors: StaticBody2D
@@ -31,11 +35,12 @@ var _door_char := ""
 
 
 ## solid: which grid digits block movement. door: digit for gates (or "").
-func build(p_data: Dictionary, solid := "123", door := "") -> void:
+func build(p_data: Dictionary, solid := "123", door := "", p_world_scale := 1.0) -> void:
 	data = p_data
 	_door_char = door
-	cell = int(data.cell)
-	size_px = data.size
+	world_scale = p_world_scale
+	cell = int(round(float(data.cell) * world_scale))
+	size_px = data.size * world_scale
 	z_index = -10
 	_add_picture()
 	_walls = _body("MazeWalls")
@@ -77,8 +82,13 @@ func is_open(world_pos: Vector2, solid := "123") -> bool:
 
 
 ## All entities with this LDtk name (each has name, pos, size).
+## Positions and sizes are already in world pixels (scaled by world_scale).
 func entities(entity_name: String) -> Array:
-	return (data.entities as Array).filter(func(e): return e.name == entity_name)
+	var out := []
+	for e in data.entities:
+		if e.name == entity_name:
+			out.append({"name": e.name, "pos": e.pos * world_scale, "size": e.size * world_scale})
+	return out
 
 
 func entity_pos(entity_name: String, fallback := Vector2.ZERO) -> Vector2:
@@ -155,4 +165,4 @@ func _draw() -> void:
 			if is_door and _doors != null:
 				# Closed gate: purple bars, drawn on top of the picture.
 				for i in 3:
-					draw_rect(Rect2(r.position + Vector2(2 + i * 5, 0), Vector2(2, cell)), Color(0.62, 0.18, 0.78))
+					draw_rect(Rect2(r.position + Vector2((2 + i * 5) * world_scale, 0), Vector2(2 * world_scale, cell)), Color(0.62, 0.18, 0.78))
