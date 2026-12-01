@@ -1,0 +1,976 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/knowsall_minion_maze_test.gd" id="1_test"]
+[ext_resource type="Texture2D" path="res://art/maps/level5-1_map.png" id="2_map"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="3_player"]
+[ext_resource type="Script" path="res://scripts/player_combat.gd" id="4_combat"]
+[ext_resource type="PackedScene" path="res://scenes/knows_all_minion.tscn" id="5_minion01"]
+[ext_resource type="PackedScene" path="res://scenes/knows_all_minion_02.tscn" id="6_minion02"]
+[ext_resource type="Script" path="res://scripts/combat_hud.gd" id="7_hud"]
+[ext_resource type="AudioStream" path="res://sfx/maze_music.mp3" id="8_music"]
+[ext_resource type="Script" path="res://scripts/footprint_trail.gd" id="9_footprints"]
+[ext_resource type="Script" path="res://scripts/maze_minimap.gd" id="11_minimap"]
+[ext_resource type="FontFile" path="res://art/fonts/Silkscreen-Regular.ttf" id="12_font"]
+[ext_resource type="Texture2D" path="res://art/tilesets/cave_tileset.png" id="13_tiles"]
+
+[sub_resource type="RectangleShape2D" id="Wall1"]
+size = Vector2(1056, 64)
+
+[sub_resource type="RectangleShape2D" id="Wall2"]
+size = Vector2(32, 96)
+
+[sub_resource type="RectangleShape2D" id="Wall3"]
+size = Vector2(128, 32)
+
+[sub_resource type="RectangleShape2D" id="Wall4"]
+size = Vector2(32, 96)
+
+[sub_resource type="RectangleShape2D" id="Wall5"]
+size = Vector2(128, 32)
+
+[sub_resource type="RectangleShape2D" id="Wall6"]
+size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="Wall7"]
+size = Vector2(32, 96)
+
+[sub_resource type="RectangleShape2D" id="Wall8"]
+size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="Wall9"]
+size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="Wall10"]
+size = Vector2(32, 64)
+
+[sub_resource type="RectangleShape2D" id="Wall11"]
+size = Vector2(32, 160)
+
+[sub_resource type="RectangleShape2D" id="Wall12"]
+size = Vector2(32, 64)
+
+[sub_resource type="RectangleShape2D" id="Wall13"]
+size = Vector2(128, 32)
+
+[sub_resource type="RectangleShape2D" id="Wall14"]
+size = Vector2(32, 96)
+
+[sub_resource type="RectangleShape2D" id="Wall15"]
+size = Vector2(224, 32)
+
+[sub_resource type="RectangleShape2D" id="Wall16"]
+size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="Wall17"]
+size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="Wall18"]
+size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="Wall19"]
+size = Vector2(32, 64)
+
+[sub_resource type="RectangleShape2D" id="Wall20"]
+size = Vector2(32, 64)
+
+[sub_resource type="RectangleShape2D" id="Wall21"]
+size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="Wall22"]
+size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="Wall23"]
+size = Vector2(64, 256)
+
+[sub_resource type="RectangleShape2D" id="Wall24"]
+size = Vector2(32, 96)
+
+[sub_resource type="RectangleShape2D" id="Wall25"]
+size = Vector2(224, 32)
+
+[sub_resource type="RectangleShape2D" id="Wall26"]
+size = Vector2(128, 32)
+
+[sub_resource type="RectangleShape2D" id="Wall27"]
+size = Vector2(256, 32)
+
+[sub_resource type="RectangleShape2D" id="Wall28"]
+size = Vector2(32, 64)
+
+[sub_resource type="RectangleShape2D" id="Wall29"]
+size = Vector2(32, 96)
+
+[sub_resource type="RectangleShape2D" id="Wall30"]
+size = Vector2(128, 32)
+
+[sub_resource type="RectangleShape2D" id="Wall31"]
+size = Vector2(320, 32)
+
+[sub_resource type="RectangleShape2D" id="Wall32"]
+size = Vector2(128, 32)
+
+[sub_resource type="RectangleShape2D" id="Wall33"]
+size = Vector2(32, 64)
+
+[sub_resource type="RectangleShape2D" id="Wall34"]
+size = Vector2(32, 64)
+
+[sub_resource type="RectangleShape2D" id="Wall35"]
+size = Vector2(32, 160)
+
+[sub_resource type="RectangleShape2D" id="Wall36"]
+size = Vector2(128, 32)
+
+[sub_resource type="RectangleShape2D" id="Wall37"]
+size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="Wall38"]
+size = Vector2(128, 32)
+
+[sub_resource type="RectangleShape2D" id="Wall39"]
+size = Vector2(128, 32)
+
+[sub_resource type="RectangleShape2D" id="Wall40"]
+size = Vector2(64, 32)
+
+[sub_resource type="RectangleShape2D" id="Wall41"]
+size = Vector2(64, 32)
+
+[sub_resource type="RectangleShape2D" id="Wall42"]
+size = Vector2(32, 160)
+
+[sub_resource type="RectangleShape2D" id="Wall43"]
+size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="Wall44"]
+size = Vector2(32, 96)
+
+[sub_resource type="RectangleShape2D" id="Wall45"]
+size = Vector2(128, 32)
+
+[sub_resource type="RectangleShape2D" id="Wall46"]
+size = Vector2(32, 64)
+
+[sub_resource type="RectangleShape2D" id="Wall47"]
+size = Vector2(128, 32)
+
+[sub_resource type="RectangleShape2D" id="Wall48"]
+size = Vector2(64, 640)
+
+[sub_resource type="RectangleShape2D" id="Wall49"]
+size = Vector2(32, 64)
+
+[sub_resource type="RectangleShape2D" id="Wall50"]
+size = Vector2(160, 96)
+
+[sub_resource type="RectangleShape2D" id="Wall51"]
+size = Vector2(256, 32)
+
+[sub_resource type="RectangleShape2D" id="Wall52"]
+size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="Wall53"]
+size = Vector2(32, 64)
+
+[sub_resource type="RectangleShape2D" id="Wall54"]
+size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="Wall55"]
+size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="Wall56"]
+size = Vector2(64, 64)
+
+[sub_resource type="RectangleShape2D" id="Wall57"]
+size = Vector2(32, 96)
+
+[sub_resource type="RectangleShape2D" id="Wall58"]
+size = Vector2(64, 32)
+
+[sub_resource type="RectangleShape2D" id="Wall59"]
+size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="Wall60"]
+size = Vector2(32, 160)
+
+[sub_resource type="RectangleShape2D" id="Wall61"]
+size = Vector2(352, 32)
+
+[sub_resource type="RectangleShape2D" id="Wall62"]
+size = Vector2(224, 32)
+
+[sub_resource type="RectangleShape2D" id="Wall63"]
+size = Vector2(128, 32)
+
+[sub_resource type="RectangleShape2D" id="Wall64"]
+size = Vector2(32, 64)
+
+[sub_resource type="RectangleShape2D" id="Wall65"]
+size = Vector2(32, 448)
+
+[sub_resource type="RectangleShape2D" id="Wall66"]
+size = Vector2(320, 32)
+
+[sub_resource type="RectangleShape2D" id="Wall67"]
+size = Vector2(416, 32)
+
+[sub_resource type="RectangleShape2D" id="Wall68"]
+size = Vector2(64, 32)
+
+[sub_resource type="RectangleShape2D" id="Wall69"]
+size = Vector2(64, 32)
+
+[sub_resource type="RectangleShape2D" id="Wall70"]
+size = Vector2(32, 64)
+
+[sub_resource type="RectangleShape2D" id="Wall71"]
+size = Vector2(32, 64)
+
+[sub_resource type="RectangleShape2D" id="Wall72"]
+size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="Wall73"]
+size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="Wall74"]
+size = Vector2(32, 64)
+
+[sub_resource type="RectangleShape2D" id="Wall75"]
+size = Vector2(128, 32)
+
+[sub_resource type="RectangleShape2D" id="Wall76"]
+size = Vector2(320, 32)
+
+[sub_resource type="RectangleShape2D" id="Wall77"]
+size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="Wall78"]
+size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="Wall79"]
+size = Vector2(32, 64)
+
+[sub_resource type="RectangleShape2D" id="Wall80"]
+size = Vector2(32, 64)
+
+[sub_resource type="RectangleShape2D" id="Wall81"]
+size = Vector2(320, 32)
+
+[sub_resource type="RectangleShape2D" id="Wall82"]
+size = Vector2(128, 32)
+
+[sub_resource type="RectangleShape2D" id="Wall83"]
+size = Vector2(32, 96)
+
+[sub_resource type="RectangleShape2D" id="Wall84"]
+size = Vector2(64, 352)
+
+[sub_resource type="RectangleShape2D" id="Wall85"]
+size = Vector2(32, 64)
+
+[sub_resource type="RectangleShape2D" id="Wall86"]
+size = Vector2(32, 96)
+
+[sub_resource type="RectangleShape2D" id="Wall87"]
+size = Vector2(64, 832)
+
+[sub_resource type="RectangleShape2D" id="Wall88"]
+size = Vector2(352, 32)
+
+[sub_resource type="RectangleShape2D" id="Wall89"]
+size = Vector2(320, 32)
+
+[sub_resource type="RectangleShape2D" id="Wall90"]
+size = Vector2(32, 128)
+
+[sub_resource type="RectangleShape2D" id="Wall91"]
+size = Vector2(160, 32)
+
+[sub_resource type="RectangleShape2D" id="Wall92"]
+size = Vector2(64, 32)
+
+[sub_resource type="RectangleShape2D" id="Wall93"]
+size = Vector2(96, 32)
+
+[sub_resource type="RectangleShape2D" id="Wall94"]
+size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="Wall95"]
+size = Vector2(32, 96)
+
+[sub_resource type="RectangleShape2D" id="Wall96"]
+size = Vector2(32, 96)
+
+[sub_resource type="RectangleShape2D" id="Wall97"]
+size = Vector2(128, 32)
+
+[sub_resource type="RectangleShape2D" id="Wall98"]
+size = Vector2(32, 96)
+
+[sub_resource type="RectangleShape2D" id="Wall99"]
+size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="Wall100"]
+size = Vector2(32, 96)
+
+[sub_resource type="RectangleShape2D" id="Wall101"]
+size = Vector2(64, 96)
+
+[sub_resource type="RectangleShape2D" id="Wall102"]
+size = Vector2(64, 160)
+
+[sub_resource type="RectangleShape2D" id="Wall103"]
+size = Vector2(32, 96)
+
+[sub_resource type="RectangleShape2D" id="Wall104"]
+size = Vector2(32, 64)
+
+[sub_resource type="RectangleShape2D" id="Wall105"]
+size = Vector2(64, 32)
+
+[sub_resource type="RectangleShape2D" id="Wall106"]
+size = Vector2(96, 32)
+
+[sub_resource type="RectangleShape2D" id="Wall107"]
+size = Vector2(1056, 64)
+
+[sub_resource type="StyleBoxFlat" id="TestPanel"]
+bg_color = Color(0.035, 0.03, 0.05, 0.9)
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+
+[sub_resource type="RectangleShape2D" id="ExitShape"]
+size = Vector2(32, 32)
+
+[node name="KnowsAllMinionMazeTest" type="Node2D"]
+script = ExtResource("1_test")
+
+[node name="MazeArt" type="Sprite2D" parent="."]
+z_index = -10
+texture_filter = 1
+texture = ExtResource("2_map")
+centered = false
+
+[node name="EntranceFloor" type="Sprite2D" parent="MazeArt"]
+position = Vector2(64, 1344)
+scale = Vector2(2, 2)
+texture = ExtResource("13_tiles")
+centered = false
+region_enabled = true
+region_rect = Rect2(96, 16, 16, 16)
+
+[node name="ExitFloor" type="Sprite2D" parent="MazeArt"]
+position = Vector2(896, 1280)
+scale = Vector2(2, 2)
+texture = ExtResource("13_tiles")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+
+[node name="ExitDecoration" type="Sprite2D" parent="MazeArt"]
+position = Vector2(896, 1280)
+scale = Vector2(2, 2)
+texture = ExtResource("13_tiles")
+centered = false
+region_enabled = true
+region_rect = Rect2(96, 48, 16, 16)
+
+[node name="Exit" type="Area2D" parent="."]
+position = Vector2(912, 1296)
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Exit"]
+shape = SubResource("ExitShape")
+
+[node name="MazeCollision" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Wall001" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(528, 32)
+shape = SubResource("Wall1")
+
+[node name="Wall002" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(144, 112)
+shape = SubResource("Wall2")
+
+[node name="Wall003" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(288, 144)
+shape = SubResource("Wall3")
+
+[node name="Wall004" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(528, 112)
+shape = SubResource("Wall4")
+
+[node name="Wall005" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(672, 144)
+shape = SubResource("Wall5")
+
+[node name="Wall006" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(816, 144)
+shape = SubResource("Wall6")
+
+[node name="Wall007" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(912, 112)
+shape = SubResource("Wall7")
+
+[node name="Wall008" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(752, 176)
+shape = SubResource("Wall8")
+
+[node name="Wall009" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(880, 176)
+shape = SubResource("Wall9")
+
+[node name="Wall010" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(240, 192)
+shape = SubResource("Wall10")
+
+[node name="Wall011" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(432, 144)
+shape = SubResource("Wall11")
+
+[node name="Wall012" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(624, 192)
+shape = SubResource("Wall12")
+
+[node name="Wall013" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(192, 240)
+shape = SubResource("Wall13")
+
+[node name="Wall014" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(336, 208)
+shape = SubResource("Wall14")
+
+[node name="Wall015" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(528, 240)
+shape = SubResource("Wall15")
+
+[node name="Wall016" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(720, 240)
+shape = SubResource("Wall16")
+
+[node name="Wall017" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(784, 240)
+shape = SubResource("Wall17")
+
+[node name="Wall018" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(912, 240)
+shape = SubResource("Wall18")
+
+[node name="Wall019" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(432, 288)
+shape = SubResource("Wall19")
+
+[node name="Wall020" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(624, 288)
+shape = SubResource("Wall20")
+
+[node name="Wall021" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(752, 304)
+shape = SubResource("Wall21")
+
+[node name="Wall022" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(880, 304)
+shape = SubResource("Wall22")
+
+[node name="Wall023" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(1024, 192)
+shape = SubResource("Wall23")
+
+[node name="Wall024" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(144, 304)
+shape = SubResource("Wall24")
+
+[node name="Wall025" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(336, 336)
+shape = SubResource("Wall25")
+
+[node name="Wall026" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(672, 336)
+shape = SubResource("Wall26")
+
+[node name="Wall027" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(928, 336)
+shape = SubResource("Wall27")
+
+[node name="Wall028" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(240, 384)
+shape = SubResource("Wall28")
+
+[node name="Wall029" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(528, 368)
+shape = SubResource("Wall29")
+
+[node name="Wall030" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(192, 432)
+shape = SubResource("Wall30")
+
+[node name="Wall031" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(480, 432)
+shape = SubResource("Wall31")
+
+[node name="Wall032" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(864, 432)
+shape = SubResource("Wall32")
+
+[node name="Wall033" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(144, 480)
+shape = SubResource("Wall33")
+
+[node name="Wall034" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(624, 480)
+shape = SubResource("Wall34")
+
+[node name="Wall035" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(720, 432)
+shape = SubResource("Wall35")
+
+[node name="Wall036" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(192, 528)
+shape = SubResource("Wall36")
+
+[node name="Wall037" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(432, 528)
+shape = SubResource("Wall37")
+
+[node name="Wall038" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(576, 528)
+shape = SubResource("Wall38")
+
+[node name="Wall039" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(768, 528)
+shape = SubResource("Wall39")
+
+[node name="Wall040" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(448, 560)
+shape = SubResource("Wall40")
+
+[node name="Wall041" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(704, 560)
+shape = SubResource("Wall41")
+
+[node name="Wall042" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(336, 528)
+shape = SubResource("Wall42")
+
+[node name="Wall043" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(720, 592)
+shape = SubResource("Wall43")
+
+[node name="Wall044" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(144, 592)
+shape = SubResource("Wall44")
+
+[node name="Wall045" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(288, 624)
+shape = SubResource("Wall45")
+
+[node name="Wall046" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(432, 608)
+shape = SubResource("Wall46")
+
+[node name="Wall047" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(768, 624)
+shape = SubResource("Wall47")
+
+[node name="Wall048" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(32, 384)
+shape = SubResource("Wall48")
+
+[node name="Wall049" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(240, 672)
+shape = SubResource("Wall49")
+
+[node name="Wall050" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(560, 656)
+shape = SubResource("Wall50")
+
+[node name="Wall051" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(128, 720)
+shape = SubResource("Wall51")
+
+[node name="Wall052" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(720, 720)
+shape = SubResource("Wall52")
+
+[node name="Wall053" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(432, 736)
+shape = SubResource("Wall53")
+
+[node name="Wall054" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(528, 752)
+shape = SubResource("Wall54")
+
+[node name="Wall055" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(592, 752)
+shape = SubResource("Wall55")
+
+[node name="Wall056" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(32, 768)
+shape = SubResource("Wall56")
+
+[node name="Wall057" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(336, 752)
+shape = SubResource("Wall57")
+
+[node name="Wall058" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(448, 784)
+shape = SubResource("Wall58")
+
+[node name="Wall059" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(688, 784)
+shape = SubResource("Wall59")
+
+[node name="Wall060" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(816, 720)
+shape = SubResource("Wall60")
+
+[node name="Wall061" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(176, 816)
+shape = SubResource("Wall61")
+
+[node name="Wall062" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(528, 816)
+shape = SubResource("Wall62")
+
+[node name="Wall063" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(768, 816)
+shape = SubResource("Wall63")
+
+[node name="Wall064" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(432, 864)
+shape = SubResource("Wall64")
+
+[node name="Wall065" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(912, 672)
+shape = SubResource("Wall65")
+
+[node name="Wall066" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(288, 912)
+shape = SubResource("Wall66")
+
+[node name="Wall067" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(720, 912)
+shape = SubResource("Wall67")
+
+[node name="Wall068" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(160, 944)
+shape = SubResource("Wall68")
+
+[node name="Wall069" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(320, 944)
+shape = SubResource("Wall69")
+
+[node name="Wall070" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(528, 960)
+shape = SubResource("Wall70")
+
+[node name="Wall071" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(144, 992)
+shape = SubResource("Wall71")
+
+[node name="Wall072" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(208, 1008)
+shape = SubResource("Wall72")
+
+[node name="Wall073" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(272, 1008)
+shape = SubResource("Wall73")
+
+[node name="Wall074" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(336, 992)
+shape = SubResource("Wall74")
+
+[node name="Wall075" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(480, 1008)
+shape = SubResource("Wall75")
+
+[node name="Wall076" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(768, 1008)
+shape = SubResource("Wall76")
+
+[node name="Wall077" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(176, 1072)
+shape = SubResource("Wall77")
+
+[node name="Wall078" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(304, 1072)
+shape = SubResource("Wall78")
+
+[node name="Wall079" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(432, 1056)
+shape = SubResource("Wall79")
+
+[node name="Wall080" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(624, 1056)
+shape = SubResource("Wall80")
+
+[node name="Wall081" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(288, 1104)
+shape = SubResource("Wall81")
+
+[node name="Wall082" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(576, 1104)
+shape = SubResource("Wall82")
+
+[node name="Wall083" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(912, 1072)
+shape = SubResource("Wall83")
+
+[node name="Wall084" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(32, 1008)
+shape = SubResource("Wall84")
+
+[node name="Wall085" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(432, 1152)
+shape = SubResource("Wall85")
+
+[node name="Wall086" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(720, 1136)
+shape = SubResource("Wall86")
+
+[node name="Wall087" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(1024, 768)
+shape = SubResource("Wall87")
+
+[node name="Wall088" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(176, 1200)
+shape = SubResource("Wall88")
+
+[node name="Wall089" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(576, 1200)
+shape = SubResource("Wall89")
+
+[node name="Wall090" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(816, 1152)
+shape = SubResource("Wall90")
+
+[node name="Wall091" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(976, 1200)
+shape = SubResource("Wall91")
+
+[node name="Wall092" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(832, 1232)
+shape = SubResource("Wall92")
+
+[node name="Wall093" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(1008, 1232)
+shape = SubResource("Wall93")
+
+[node name="Wall094" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(144, 1296)
+shape = SubResource("Wall94")
+
+[node name="Wall095" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(336, 1264)
+shape = SubResource("Wall95")
+
+[node name="Wall096" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(432, 1264)
+shape = SubResource("Wall96")
+
+[node name="Wall097" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(576, 1296)
+shape = SubResource("Wall97")
+
+[node name="Wall098" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(720, 1264)
+shape = SubResource("Wall98")
+
+[node name="Wall099" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(944, 1296)
+shape = SubResource("Wall99")
+
+[node name="Wall100" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(816, 1296)
+shape = SubResource("Wall100")
+
+[node name="Wall101" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(1024, 1296)
+shape = SubResource("Wall101")
+
+[node name="Wall102" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(32, 1296)
+shape = SubResource("Wall102")
+
+[node name="Wall103" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(240, 1328)
+shape = SubResource("Wall103")
+
+[node name="Wall104" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(528, 1344)
+shape = SubResource("Wall104")
+
+[node name="Wall105" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(832, 1360)
+shape = SubResource("Wall105")
+
+[node name="Wall106" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(1008, 1360)
+shape = SubResource("Wall106")
+
+[node name="Wall107" type="CollisionShape2D" parent="MazeCollision"]
+position = Vector2(528, 1408)
+shape = SubResource("Wall107")
+
+[node name="Player" parent="." instance=ExtResource("3_player")]
+position = Vector2(112, 1360)
+sprite_scale = 2.25
+footstep_volume_db = -3.0
+
+[node name="PlayerCombat" type="Node" parent="Player"]
+script = ExtResource("4_combat")
+max_hearts = 5
+dodge_sound_enabled = true
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+zoom = Vector2(3.5, 3.5)
+limit_left = 0
+limit_top = 0
+limit_right = 1056
+limit_bottom = 1440
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0
+
+[node name="Footprints" type="Node2D" parent="."]
+z_index = -1
+script = ExtResource("9_footprints")
+player_path = NodePath("../Player")
+
+[node name="MazeMusic" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_music")
+bus = &"Music"
+
+[node name="Minions" type="Node2D" parent="."]
+
+[node name="Minion01" parent="Minions" instance=ExtResource("5_minion01")]
+position = Vector2(112, 1136)
+patrol_offsets = Array[Vector2]([Vector2(0, 0), Vector2(128, 0)])
+
+[node name="Minion02" parent="Minions" instance=ExtResource("6_minion02")]
+position = Vector2(112, 880)
+patrol_offsets = Array[Vector2]([Vector2(0, 0), Vector2(64, 0)])
+
+[node name="Minion03" parent="Minions" instance=ExtResource("5_minion01")]
+position = Vector2(112, 656)
+patrol_offsets = Array[Vector2]([Vector2(0, 0), Vector2(64, 0)])
+
+[node name="Minion04" parent="Minions" instance=ExtResource("6_minion02")]
+position = Vector2(112, 368)
+patrol_offsets = Array[Vector2]([Vector2(0, 0), Vector2(64, 0)])
+
+[node name="Minion05" parent="Minions" instance=ExtResource("5_minion01")]
+position = Vector2(112, 176)
+patrol_offsets = Array[Vector2]([Vector2(0, 0), Vector2(64, 0)])
+
+[node name="Minion06" parent="Minions" instance=ExtResource("6_minion02")]
+position = Vector2(304, 272)
+patrol_offsets = Array[Vector2]([Vector2(0, 0), Vector2(64, 0)])
+
+[node name="Minion07" parent="Minions" instance=ExtResource("5_minion01")]
+position = Vector2(496, 112)
+patrol_offsets = Array[Vector2]([Vector2(0, 0), Vector2(0, 64)])
+
+[node name="Minion08" parent="Minions" instance=ExtResource("6_minion02")]
+position = Vector2(368, 496)
+patrol_offsets = Array[Vector2]([Vector2(0, 0), Vector2(0, 64)])
+
+[node name="Minion09" parent="Minions" instance=ExtResource("5_minion01")]
+position = Vector2(560, 560)
+patrol_offsets = Array[Vector2]([Vector2(0, 0), Vector2(64, 0)])
+
+[node name="Minion10" parent="Minions" instance=ExtResource("6_minion02")]
+position = Vector2(752, 400)
+patrol_offsets = Array[Vector2]([Vector2(0, 0), Vector2(64, 0)])
+
+[node name="Minion11" parent="Minions" instance=ExtResource("5_minion01")]
+position = Vector2(976, 656)
+patrol_offsets = Array[Vector2]([Vector2(0, 0), Vector2(0, 64)])
+
+[node name="Minion12" parent="Minions" instance=ExtResource("6_minion02")]
+position = Vector2(720, 848)
+patrol_offsets = Array[Vector2]([Vector2(0, 0), Vector2(64, 0)])
+
+[node name="Minion13" parent="Minions" instance=ExtResource("5_minion01")]
+position = Vector2(496, 976)
+patrol_offsets = Array[Vector2]([Vector2(0, 0), Vector2(0, -64)])
+
+[node name="Minion14" parent="Minions" instance=ExtResource("6_minion02")]
+position = Vector2(656, 1232)
+patrol_offsets = Array[Vector2]([Vector2(0, 0), Vector2(0, 64)])
+
+[node name="Minion15" parent="Minions" instance=ExtResource("5_minion01")]
+position = Vector2(944, 1104)
+patrol_offsets = Array[Vector2]([Vector2(0, 0), Vector2(0, -64)])
+
+[node name="Minion16" parent="Minions" instance=ExtResource("6_minion02")]
+position = Vector2(912, 1360)
+patrol_offsets = Array[Vector2]([Vector2(0, 0), Vector2(32, 0)])
+
+[node name="Minion17" parent="Minions" instance=ExtResource("5_minion01")]
+position = Vector2(336, 1360)
+patrol_offsets = Array[Vector2]([Vector2(0, 0), Vector2(64, 0)])
+
+[node name="Minion18" parent="Minions" instance=ExtResource("6_minion02")]
+position = Vector2(368, 752)
+patrol_offsets = Array[Vector2]([Vector2(0, 0), Vector2(0, 64)])
+
+[node name="Minion19" parent="Minions" instance=ExtResource("5_minion01")]
+position = Vector2(784, 1072)
+patrol_offsets = Array[Vector2]([Vector2(0, 0), Vector2(-64, 0)])
+
+[node name="Minion20" parent="Minions" instance=ExtResource("6_minion02")]
+position = Vector2(528, 1136)
+patrol_offsets = Array[Vector2]([Vector2(0, 0), Vector2(-64, 0)])
+
+[node name="CombatHUD" type="CanvasLayer" parent="."]
+script = ExtResource("7_hud")
+
+[node name="TestUI" type="CanvasLayer" parent="."]
+layer = 46
+
+[node name="Panel" type="PanelContainer" parent="TestUI"]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 700.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("TestPanel")
+
+[node name="Content" type="VBoxContainer" parent="TestUI/Panel"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Status" type="Label" parent="TestUI/Panel/Content"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("12_font")
+theme_override_font_sizes/font_size = 20
+text = "Find the exit."
+mouse_filter = 2
+
+[node name="Instructions" type="Label" parent="TestUI/Panel/Content"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("12_font")
+theme_override_font_sizes/font_size = 18
+text = "Move  WASD / arrows\nAttack  Space / J    Dodge  Shift    Restart  R"
+mouse_filter = 2
+
+[node name="Minimap" type="Control" parent="TestUI"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -312.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = 458.0
+grow_horizontal = 0
+mouse_filter = 2
+texture_filter = 1
+script = ExtResource("11_minimap")
+player_path = NodePath("../../Player")
+exit_path = NodePath("../../Exit")
+
+[connection signal="body_entered" from="Exit" to="." method="_on_exit_body_entered"]
