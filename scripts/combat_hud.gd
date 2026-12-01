@@ -10,6 +10,7 @@ const CREAM := Color(1, 0.972549, 0.9098039)
 const WOOD := Color(0.6509804, 0.45490196, 0.28235295)
 const WOOD_DARK := Color(0.47058824, 0.32156864, 0.20392157)
 const INK := Color(0.22745098, 0.15686275, 0.11764706)
+const EMPTY_HEART := Color(0.15, 0.1, 0.1, 0.55)
 
 var _hearts: Array[TextureRect] = []
 var _heart_box: HBoxContainer
@@ -20,6 +21,8 @@ var _message: Label
 var _hint: Label
 var _bar_tween: Tween
 var _ticks: Array[ColorRect] = []
+var _displayed_hearts := -1
+var _heart_tweens: Dictionary = {}
 
 func _ready() -> void:
 	layer = 45
@@ -142,14 +145,39 @@ func set_hearts(hearts: int, max_hearts: int) -> void:
 		_heart_box.add_child(tex)
 		_hearts.append(tex)
 	for i in _hearts.size():
-		var full := i < hearts
-		_hearts[i].modulate = Color.WHITE if full else Color(0.15, 0.1, 0.1, 0.55)
-		if i == hearts and not full:
-			# the heart that was just lost pops
-			var pop := create_tween()
-			_hearts[i].pivot_offset = _hearts[i].custom_minimum_size / 2.0
-			_hearts[i].scale = Vector2(1.5, 1.5)
-			pop.tween_property(_hearts[i], "scale", Vector2.ONE, 0.25)
+		var heart := _hearts[i]
+		heart.visible = i < max_hearts
+		var full := i < hearts and i < max_hearts
+		var just_lost := _displayed_hearts >= 0 and hearts < _displayed_hearts \
+				and i >= hearts and i < _displayed_hearts and i < max_hearts
+		if just_lost:
+			_blink_lost_heart(i)
+		elif full or i >= max_hearts:
+			_cancel_heart_blink(i)
+			heart.modulate = Color.WHITE if full else EMPTY_HEART
+		elif not _heart_tweens.has(i):
+			heart.modulate = EMPTY_HEART
+	_displayed_hearts = hearts
+
+func _cancel_heart_blink(index: int) -> void:
+	var tween := _heart_tweens.get(index) as Tween
+	if tween and tween.is_valid():
+		tween.kill()
+	_heart_tweens.erase(index)
+
+func _blink_lost_heart(index: int) -> void:
+	_cancel_heart_blink(index)
+	var heart := _hearts[index]
+	heart.modulate = Color.WHITE
+	var blink := create_tween()
+	_heart_tweens[index] = blink
+	for pulse in 3:
+		blink.tween_property(heart, "modulate:a", 0.05, 0.08)
+		blink.tween_interval(0.04)
+		blink.tween_property(heart, "modulate:a", 1.0, 0.08)
+		blink.tween_interval(0.04)
+	blink.tween_property(heart, "modulate", EMPTY_HEART, 0.14)
+	blink.tween_callback(func() -> void: _heart_tweens.erase(index))
 
 func show_boss(display_name: String, hp: int, max_hp: int) -> void:
 	_boss_name.text = display_name

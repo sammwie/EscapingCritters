@@ -1,0 +1,414 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/rotations/east.png" id="f1"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/rotations/south-east.png" id="f2"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/rotations/south.png" id="f3"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/rotations/south-west.png" id="f4"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/rotations/west.png" id="f5"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/rotations/north-west.png" id="f6"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/rotations/north.png" id="f7"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/rotations/north-east.png" id="f8"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/walking_4f/east/frame_000.png" id="f9"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/walking_4f/east/frame_001.png" id="f10"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/walking_4f/east/frame_002.png" id="f11"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/walking_4f/east/frame_003.png" id="f12"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/walking_4f/south-east/frame_000.png" id="f13"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/walking_4f/south-east/frame_001.png" id="f14"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/walking_4f/south-east/frame_002.png" id="f15"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/walking_4f/south-east/frame_003.png" id="f16"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/walking_4f/south/frame_000.png" id="f17"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/walking_4f/south/frame_001.png" id="f18"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/walking_4f/south/frame_002.png" id="f19"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/walking_4f/south/frame_003.png" id="f20"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/walking_4f/south-west/frame_000.png" id="f21"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/walking_4f/south-west/frame_001.png" id="f22"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/walking_4f/south-west/frame_002.png" id="f23"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/walking_4f/south-west/frame_003.png" id="f24"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/walking_4f/west/frame_000.png" id="f25"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/walking_4f/west/frame_001.png" id="f26"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/walking_4f/west/frame_002.png" id="f27"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/walking_4f/west/frame_003.png" id="f28"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/walking_4f/north-west/frame_000.png" id="f29"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/walking_4f/north-west/frame_001.png" id="f30"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/walking_4f/north-west/frame_002.png" id="f31"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/walking_4f/north-west/frame_003.png" id="f32"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/walking_4f/north/frame_000.png" id="f33"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/walking_4f/north/frame_001.png" id="f34"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/walking_4f/north/frame_002.png" id="f35"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/walking_4f/north/frame_003.png" id="f36"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/walking_4f/north-east/frame_000.png" id="f37"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/walking_4f/north-east/frame_001.png" id="f38"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/walking_4f/north-east/frame_002.png" id="f39"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/walking_4f/north-east/frame_003.png" id="f40"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/running_4f/east/frame_000.png" id="f41"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/running_4f/east/frame_001.png" id="f42"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/running_4f/east/frame_002.png" id="f43"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/running_4f/east/frame_003.png" id="f44"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/running_4f/south-east/frame_000.png" id="f45"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/running_4f/south-east/frame_001.png" id="f46"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/running_4f/south-east/frame_002.png" id="f47"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/running_4f/south-east/frame_003.png" id="f48"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/running_4f/south/frame_000.png" id="f49"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/running_4f/south/frame_001.png" id="f50"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/running_4f/south/frame_002.png" id="f51"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/running_4f/south/frame_003.png" id="f52"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/running_4f/south-west/frame_000.png" id="f53"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/running_4f/south-west/frame_001.png" id="f54"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/running_4f/south-west/frame_002.png" id="f55"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/running_4f/south-west/frame_003.png" id="f56"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/running_4f/west/frame_000.png" id="f57"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/running_4f/west/frame_001.png" id="f58"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/running_4f/west/frame_002.png" id="f59"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/running_4f/west/frame_003.png" id="f60"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/running_4f/north-west/frame_000.png" id="f61"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/running_4f/north-west/frame_001.png" id="f62"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/running_4f/north-west/frame_002.png" id="f63"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/running_4f/north-west/frame_003.png" id="f64"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/running_4f/north/frame_000.png" id="f65"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/running_4f/north/frame_001.png" id="f66"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/running_4f/north/frame_002.png" id="f67"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/running_4f/north/frame_003.png" id="f68"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/running_4f/north-east/frame_000.png" id="f69"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/running_4f/north-east/frame_001.png" id="f70"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/running_4f/north-east/frame_002.png" id="f71"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/running_4f/north-east/frame_003.png" id="f72"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/Cross_Punch/east/frame_000.png" id="f73"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/Cross_Punch/east/frame_001.png" id="f74"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/Cross_Punch/east/frame_002.png" id="f75"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/Cross_Punch/east/frame_003.png" id="f76"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/Cross_Punch/east/frame_004.png" id="f77"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/Cross_Punch/east/frame_005.png" id="f78"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/Cross_Punch/south-east/frame_000.png" id="f79"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/Cross_Punch/south-east/frame_001.png" id="f80"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/Cross_Punch/south-east/frame_002.png" id="f81"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/Cross_Punch/south-east/frame_003.png" id="f82"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/Cross_Punch/south-east/frame_004.png" id="f83"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/Cross_Punch/south-east/frame_005.png" id="f84"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/Cross_Punch/south/frame_000.png" id="f85"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/Cross_Punch/south/frame_001.png" id="f86"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/Cross_Punch/south/frame_002.png" id="f87"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/Cross_Punch/south/frame_003.png" id="f88"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/Cross_Punch/south/frame_004.png" id="f89"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/Cross_Punch/south/frame_005.png" id="f90"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/Cross_Punch/south-west/frame_000.png" id="f91"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/Cross_Punch/south-west/frame_001.png" id="f92"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/Cross_Punch/south-west/frame_002.png" id="f93"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/Cross_Punch/south-west/frame_003.png" id="f94"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/Cross_Punch/south-west/frame_004.png" id="f95"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/Cross_Punch/south-west/frame_005.png" id="f96"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/Cross_Punch/west/frame_000.png" id="f97"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/Cross_Punch/west/frame_001.png" id="f98"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/Cross_Punch/west/frame_002.png" id="f99"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/Cross_Punch/west/frame_003.png" id="f100"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/Cross_Punch/west/frame_004.png" id="f101"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/Cross_Punch/west/frame_005.png" id="f102"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/Cross_Punch/north-west/frame_000.png" id="f103"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/Cross_Punch/north-west/frame_001.png" id="f104"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/Cross_Punch/north-west/frame_002.png" id="f105"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/Cross_Punch/north-west/frame_003.png" id="f106"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/Cross_Punch/north-west/frame_004.png" id="f107"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/Cross_Punch/north-west/frame_005.png" id="f108"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/Cross_Punch/north/frame_000.png" id="f109"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/Cross_Punch/north/frame_001.png" id="f110"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/Cross_Punch/north/frame_002.png" id="f111"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/Cross_Punch/north/frame_003.png" id="f112"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/Cross_Punch/north/frame_004.png" id="f113"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/Cross_Punch/north/frame_005.png" id="f114"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/Cross_Punch/north-east/frame_000.png" id="f115"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/Cross_Punch/north-east/frame_001.png" id="f116"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/Cross_Punch/north-east/frame_002.png" id="f117"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/Cross_Punch/north-east/frame_003.png" id="f118"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/Cross_Punch/north-east/frame_004.png" id="f119"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/Cross_Punch/north-east/frame_005.png" id="f120"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/taking_punch/east/frame_000.png" id="f121"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/taking_punch/east/frame_001.png" id="f122"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/taking_punch/east/frame_002.png" id="f123"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/taking_punch/east/frame_003.png" id="f124"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/taking_punch/east/frame_004.png" id="f125"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/taking_punch/east/frame_005.png" id="f126"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/taking_punch/south-east/frame_000.png" id="f127"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/taking_punch/south-east/frame_001.png" id="f128"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/taking_punch/south-east/frame_002.png" id="f129"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/taking_punch/south-east/frame_003.png" id="f130"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/taking_punch/south-east/frame_004.png" id="f131"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/taking_punch/south-east/frame_005.png" id="f132"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/taking_punch/south/frame_000.png" id="f133"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/taking_punch/south/frame_001.png" id="f134"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/taking_punch/south/frame_002.png" id="f135"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/taking_punch/south/frame_003.png" id="f136"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/taking_punch/south/frame_004.png" id="f137"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/taking_punch/south/frame_005.png" id="f138"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/taking_punch/south-west/frame_000.png" id="f139"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/taking_punch/south-west/frame_001.png" id="f140"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/taking_punch/south-west/frame_002.png" id="f141"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/taking_punch/south-west/frame_003.png" id="f142"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/taking_punch/south-west/frame_004.png" id="f143"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/taking_punch/south-west/frame_005.png" id="f144"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/taking_punch/west/frame_000.png" id="f145"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/taking_punch/west/frame_001.png" id="f146"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/taking_punch/west/frame_002.png" id="f147"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/taking_punch/west/frame_003.png" id="f148"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/taking_punch/west/frame_004.png" id="f149"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/taking_punch/west/frame_005.png" id="f150"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/taking_punch/north-west/frame_000.png" id="f151"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/taking_punch/north-west/frame_001.png" id="f152"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/taking_punch/north-west/frame_002.png" id="f153"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/taking_punch/north-west/frame_003.png" id="f154"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/taking_punch/north-west/frame_004.png" id="f155"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/taking_punch/north-west/frame_005.png" id="f156"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/taking_punch/north/frame_000.png" id="f157"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/taking_punch/north/frame_001.png" id="f158"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/taking_punch/north/frame_002.png" id="f159"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/taking_punch/north/frame_003.png" id="f160"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/taking_punch/north/frame_004.png" id="f161"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/taking_punch/north/frame_005.png" id="f162"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/taking_punch/north-east/frame_000.png" id="f163"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/taking_punch/north-east/frame_001.png" id="f164"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/taking_punch/north-east/frame_002.png" id="f165"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/taking_punch/north-east/frame_003.png" id="f166"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/taking_punch/north-east/frame_004.png" id="f167"]
+[ext_resource type="Texture2D" path="res://art/characters/minion-02/animations/taking_punch/north-east/frame_005.png" id="f168"]
+
+[resource]
+animations = [
+{
+"frames": [{"duration": 1.0, "texture": ExtResource("f1")}],
+"loop": true,
+"name": &"idle_east",
+"speed": 1.0
+},
+{
+"frames": [{"duration": 1.0, "texture": ExtResource("f2")}],
+"loop": true,
+"name": &"idle_south-east",
+"speed": 1.0
+},
+{
+"frames": [{"duration": 1.0, "texture": ExtResource("f3")}],
+"loop": true,
+"name": &"idle_south",
+"speed": 1.0
+},
+{
+"frames": [{"duration": 1.0, "texture": ExtResource("f4")}],
+"loop": true,
+"name": &"idle_south-west",
+"speed": 1.0
+},
+{
+"frames": [{"duration": 1.0, "texture": ExtResource("f5")}],
+"loop": true,
+"name": &"idle_west",
+"speed": 1.0
+},
+{
+"frames": [{"duration": 1.0, "texture": ExtResource("f6")}],
+"loop": true,
+"name": &"idle_north-west",
+"speed": 1.0
+},
+{
+"frames": [{"duration": 1.0, "texture": ExtResource("f7")}],
+"loop": true,
+"name": &"idle_north",
+"speed": 1.0
+},
+{
+"frames": [{"duration": 1.0, "texture": ExtResource("f8")}],
+"loop": true,
+"name": &"idle_north-east",
+"speed": 1.0
+},
+{
+"frames": [{"duration": 1.0, "texture": ExtResource("f9")}, {"duration": 1.0, "texture": ExtResource("f10")}, {"duration": 1.0, "texture": ExtResource("f11")}, {"duration": 1.0, "texture": ExtResource("f12")}],
+"loop": true,
+"name": &"walk_east",
+"speed": 7.0
+},
+{
+"frames": [{"duration": 1.0, "texture": ExtResource("f13")}, {"duration": 1.0, "texture": ExtResource("f14")}, {"duration": 1.0, "texture": ExtResource("f15")}, {"duration": 1.0, "texture": ExtResource("f16")}],
+"loop": true,
+"name": &"walk_south-east",
+"speed": 7.0
+},
+{
+"frames": [{"duration": 1.0, "texture": ExtResource("f17")}, {"duration": 1.0, "texture": ExtResource("f18")}, {"duration": 1.0, "texture": ExtResource("f19")}, {"duration": 1.0, "texture": ExtResource("f20")}],
+"loop": true,
+"name": &"walk_south",
+"speed": 7.0
+},
+{
+"frames": [{"duration": 1.0, "texture": ExtResource("f21")}, {"duration": 1.0, "texture": ExtResource("f22")}, {"duration": 1.0, "texture": ExtResource("f23")}, {"duration": 1.0, "texture": ExtResource("f24")}],
+"loop": true,
+"name": &"walk_south-west",
+"speed": 7.0
+},
+{
+"frames": [{"duration": 1.0, "texture": ExtResource("f25")}, {"duration": 1.0, "texture": ExtResource("f26")}, {"duration": 1.0, "texture": ExtResource("f27")}, {"duration": 1.0, "texture": ExtResource("f28")}],
+"loop": true,
+"name": &"walk_west",
+"speed": 7.0
+},
+{
+"frames": [{"duration": 1.0, "texture": ExtResource("f29")}, {"duration": 1.0, "texture": ExtResource("f30")}, {"duration": 1.0, "texture": ExtResource("f31")}, {"duration": 1.0, "texture": ExtResource("f32")}],
+"loop": true,
+"name": &"walk_north-west",
+"speed": 7.0
+},
+{
+"frames": [{"duration": 1.0, "texture": ExtResource("f33")}, {"duration": 1.0, "texture": ExtResource("f34")}, {"duration": 1.0, "texture": ExtResource("f35")}, {"duration": 1.0, "texture": ExtResource("f36")}],
+"loop": true,
+"name": &"walk_north",
+"speed": 7.0
+},
+{
+"frames": [{"duration": 1.0, "texture": ExtResource("f37")}, {"duration": 1.0, "texture": ExtResource("f38")}, {"duration": 1.0, "texture": ExtResource("f39")}, {"duration": 1.0, "texture": ExtResource("f40")}],
+"loop": true,
+"name": &"walk_north-east",
+"speed": 7.0
+},
+{
+"frames": [{"duration": 1.0, "texture": ExtResource("f41")}, {"duration": 1.0, "texture": ExtResource("f42")}, {"duration": 1.0, "texture": ExtResource("f43")}, {"duration": 1.0, "texture": ExtResource("f44")}],
+"loop": true,
+"name": &"run_east",
+"speed": 10.0
+},
+{
+"frames": [{"duration": 1.0, "texture": ExtResource("f45")}, {"duration": 1.0, "texture": ExtResource("f46")}, {"duration": 1.0, "texture": ExtResource("f47")}, {"duration": 1.0, "texture": ExtResource("f48")}],
+"loop": true,
+"name": &"run_south-east",
+"speed": 10.0
+},
+{
+"frames": [{"duration": 1.0, "texture": ExtResource("f49")}, {"duration": 1.0, "texture": ExtResource("f50")}, {"duration": 1.0, "texture": ExtResource("f51")}, {"duration": 1.0, "texture": ExtResource("f52")}],
+"loop": true,
+"name": &"run_south",
+"speed": 10.0
+},
+{
+"frames": [{"duration": 1.0, "texture": ExtResource("f53")}, {"duration": 1.0, "texture": ExtResource("f54")}, {"duration": 1.0, "texture": ExtResource("f55")}, {"duration": 1.0, "texture": ExtResource("f56")}],
+"loop": true,
+"name": &"run_south-west",
+"speed": 10.0
+},
+{
+"frames": [{"duration": 1.0, "texture": ExtResource("f57")}, {"duration": 1.0, "texture": ExtResource("f58")}, {"duration": 1.0, "texture": ExtResource("f59")}, {"duration": 1.0, "texture": ExtResource("f60")}],
+"loop": true,
+"name": &"run_west",
+"speed": 10.0
+},
+{
+"frames": [{"duration": 1.0, "texture": ExtResource("f61")}, {"duration": 1.0, "texture": ExtResource("f62")}, {"duration": 1.0, "texture": ExtResource("f63")}, {"duration": 1.0, "texture": ExtResource("f64")}],
+"loop": true,
+"name": &"run_north-west",
+"speed": 10.0
+},
+{
+"frames": [{"duration": 1.0, "texture": ExtResource("f65")}, {"duration": 1.0, "texture": ExtResource("f66")}, {"duration": 1.0, "texture": ExtResource("f67")}, {"duration": 1.0, "texture": ExtResource("f68")}],
+"loop": true,
+"name": &"run_north",
+"speed": 10.0
+},
+{
+"frames": [{"duration": 1.0, "texture": ExtResource("f69")}, {"duration": 1.0, "texture": ExtResource("f70")}, {"duration": 1.0, "texture": ExtResource("f71")}, {"duration": 1.0, "texture": ExtResource("f72")}],
+"loop": true,
+"name": &"run_north-east",
+"speed": 10.0
+},
+{
+"frames": [{"duration": 1.0, "texture": ExtResource("f73")}, {"duration": 1.0, "texture": ExtResource("f74")}, {"duration": 1.0, "texture": ExtResource("f75")}, {"duration": 1.0, "texture": ExtResource("f76")}, {"duration": 1.0, "texture": ExtResource("f77")}, {"duration": 1.0, "texture": ExtResource("f78")}],
+"loop": false,
+"name": &"attack_east",
+"speed": 12.0
+},
+{
+"frames": [{"duration": 1.0, "texture": ExtResource("f79")}, {"duration": 1.0, "texture": ExtResource("f80")}, {"duration": 1.0, "texture": ExtResource("f81")}, {"duration": 1.0, "texture": ExtResource("f82")}, {"duration": 1.0, "texture": ExtResource("f83")}, {"duration": 1.0, "texture": ExtResource("f84")}],
+"loop": false,
+"name": &"attack_south-east",
+"speed": 12.0
+},
+{
+"frames": [{"duration": 1.0, "texture": ExtResource("f85")}, {"duration": 1.0, "texture": ExtResource("f86")}, {"duration": 1.0, "texture": ExtResource("f87")}, {"duration": 1.0, "texture": ExtResource("f88")}, {"duration": 1.0, "texture": ExtResource("f89")}, {"duration": 1.0, "texture": ExtResource("f90")}],
+"loop": false,
+"name": &"attack_south",
+"speed": 12.0
+},
+{
+"frames": [{"duration": 1.0, "texture": ExtResource("f91")}, {"duration": 1.0, "texture": ExtResource("f92")}, {"duration": 1.0, "texture": ExtResource("f93")}, {"duration": 1.0, "texture": ExtResource("f94")}, {"duration": 1.0, "texture": ExtResource("f95")}, {"duration": 1.0, "texture": ExtResource("f96")}],
+"loop": false,
+"name": &"attack_south-west",
+"speed": 12.0
+},
+{
+"frames": [{"duration": 1.0, "texture": ExtResource("f97")}, {"duration": 1.0, "texture": ExtResource("f98")}, {"duration": 1.0, "texture": ExtResource("f99")}, {"duration": 1.0, "texture": ExtResource("f100")}, {"duration": 1.0, "texture": ExtResource("f101")}, {"duration": 1.0, "texture": ExtResource("f102")}],
+"loop": false,
+"name": &"attack_west",
+"speed": 12.0
+},
+{
+"frames": [{"duration": 1.0, "texture": ExtResource("f103")}, {"duration": 1.0, "texture": ExtResource("f104")}, {"duration": 1.0, "texture": ExtResource("f105")}, {"duration": 1.0, "texture": ExtResource("f106")}, {"duration": 1.0, "texture": ExtResource("f107")}, {"duration": 1.0, "texture": ExtResource("f108")}],
+"loop": false,
+"name": &"attack_north-west",
+"speed": 12.0
+},
+{
+"frames": [{"duration": 1.0, "texture": ExtResource("f109")}, {"duration": 1.0, "texture": ExtResource("f110")}, {"duration": 1.0, "texture": ExtResource("f111")}, {"duration": 1.0, "texture": ExtResource("f112")}, {"duration": 1.0, "texture": ExtResource("f113")}, {"duration": 1.0, "texture": ExtResource("f114")}],
+"loop": false,
+"name": &"attack_north",
+"speed": 12.0
+},
+{
+"frames": [{"duration": 1.0, "texture": ExtResource("f115")}, {"duration": 1.0, "texture": ExtResource("f116")}, {"duration": 1.0, "texture": ExtResource("f117")}, {"duration": 1.0, "texture": ExtResource("f118")}, {"duration": 1.0, "texture": ExtResource("f119")}, {"duration": 1.0, "texture": ExtResource("f120")}],
+"loop": false,
+"name": &"attack_north-east",
+"speed": 12.0
+},
+{
+"frames": [{"duration": 1.0, "texture": ExtResource("f121")}, {"duration": 1.0, "texture": ExtResource("f122")}, {"duration": 1.0, "texture": ExtResource("f123")}, {"duration": 1.0, "texture": ExtResource("f124")}, {"duration": 1.0, "texture": ExtResource("f125")}, {"duration": 1.0, "texture": ExtResource("f126")}],
+"loop": false,
+"name": &"hurt_east",
+"speed": 12.0
+},
+{
+"frames": [{"duration": 1.0, "texture": ExtResource("f127")}, {"duration": 1.0, "texture": ExtResource("f128")}, {"duration": 1.0, "texture": ExtResource("f129")}, {"duration": 1.0, "texture": ExtResource("f130")}, {"duration": 1.0, "texture": ExtResource("f131")}, {"duration": 1.0, "texture": ExtResource("f132")}],
+"loop": false,
+"name": &"hurt_south-east",
+"speed": 12.0
+},
+{
+"frames": [{"duration": 1.0, "texture": ExtResource("f133")}, {"duration": 1.0, "texture": ExtResource("f134")}, {"duration": 1.0, "texture": ExtResource("f135")}, {"duration": 1.0, "texture": ExtResource("f136")}, {"duration": 1.0, "texture": ExtResource("f137")}, {"duration": 1.0, "texture": ExtResource("f138")}],
+"loop": false,
+"name": &"hurt_south",
+"speed": 12.0
+},
+{
+"frames": [{"duration": 1.0, "texture": ExtResource("f139")}, {"duration": 1.0, "texture": ExtResource("f140")}, {"duration": 1.0, "texture": ExtResource("f141")}, {"duration": 1.0, "texture": ExtResource("f142")}, {"duration": 1.0, "texture": ExtResource("f143")}, {"duration": 1.0, "texture": ExtResource("f144")}],
+"loop": false,
+"name": &"hurt_south-west",
+"speed": 12.0
+},
+{
+"frames": [{"duration": 1.0, "texture": ExtResource("f145")}, {"duration": 1.0, "texture": ExtResource("f146")}, {"duration": 1.0, "texture": ExtResource("f147")}, {"duration": 1.0, "texture": ExtResource("f148")}, {"duration": 1.0, "texture": ExtResource("f149")}, {"duration": 1.0, "texture": ExtResource("f150")}],
+"loop": false,
+"name": &"hurt_west",
+"speed": 12.0
+},
+{
+"frames": [{"duration": 1.0, "texture": ExtResource("f151")}, {"duration": 1.0, "texture": ExtResource("f152")}, {"duration": 1.0, "texture": ExtResource("f153")}, {"duration": 1.0, "texture": ExtResource("f154")}, {"duration": 1.0, "texture": ExtResource("f155")}, {"duration": 1.0, "texture": ExtResource("f156")}],
+"loop": false,
+"name": &"hurt_north-west",
+"speed": 12.0
+},
+{
+"frames": [{"duration": 1.0, "texture": ExtResource("f157")}, {"duration": 1.0, "texture": ExtResource("f158")}, {"duration": 1.0, "texture": ExtResource("f159")}, {"duration": 1.0, "texture": ExtResource("f160")}, {"duration": 1.0, "texture": ExtResource("f161")}, {"duration": 1.0, "texture": ExtResource("f162")}],
+"loop": false,
+"name": &"hurt_north",
+"speed": 12.0
+},
+{
+"frames": [{"duration": 1.0, "texture": ExtResource("f163")}, {"duration": 1.0, "texture": ExtResource("f164")}, {"duration": 1.0, "texture": ExtResource("f165")}, {"duration": 1.0, "texture": ExtResource("f166")}, {"duration": 1.0, "texture": ExtResource("f167")}, {"duration": 1.0, "texture": ExtResource("f168")}],
+"loop": false,
+"name": &"hurt_north-east",
+"speed": 12.0
+}
+]

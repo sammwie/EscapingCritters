@@ -319,6 +319,7 @@ func take_hit(damage: int, _from_pos: Vector2) -> void:
 	if hp <= 0:
 		_die()
 		return
+	SFX.play("knowsall_grunt")
 	var new_phase := _phase_for(hp)
 	if new_phase > phase:
 		phase = new_phase
@@ -336,6 +337,8 @@ func _phase_change() -> void:
 	pulse.tween_property(self, "scale", Vector2.ONE, 0.3)
 
 func _die() -> void:
+	SFX.set_final_fight_music(false)
+	SFX.play("knowsall_death")
 	_stop_attacks()
 	mode = Mode.DEAD
 	remove_from_group("enemy")
