@@ -1,23 +1,25 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dgwww6m6lnehj"]
 
-[ext_resource type="Script" path="res://scripts/level4_lair.gd" id="1_root"]
+[ext_resource type="Script" uid="uid://tdxxcmk6um0m" path="res://scripts/level4_lair.gd" id="1_root"]
 [ext_resource type="PackedScene" uid="uid://cvcw7h5ng6ydg" path="res://scenes/player.tscn" id="2_player"]
 [ext_resource type="PackedScene" uid="uid://dxbcaovcv123k" path="res://scenes/dialogue_box.tscn" id="3_db"]
 [ext_resource type="PackedScene" uid="uid://cua0xve748asr" path="res://scenes/interact_prompt.tscn" id="4_ip"]
 [ext_resource type="PackedScene" uid="uid://btddjwtj7riu" path="res://scenes/glitch_overlay.tscn" id="5_glitch"]
 
-[node name="Level4Lair" type="Node2D"]
+[node name="Level4Lair" type="Node2D" unique_id=1212269793]
 script = ExtResource("1_root")
+ending_lines = []
+ending_scene_path = "uid://dhureurolikr1"
 
-[node name="Player" parent="." instance=ExtResource("2_player")]
+[node name="Player" parent="." unique_id=665305285 instance=ExtResource("2_player")]
 sprite_scale = 2.25
 
-[node name="Camera2D" type="Camera2D" parent="Player"]
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1117482978]
 zoom = Vector2(3.5, 3.5)
 position_smoothing_enabled = true
 
-[node name="DialogueBox" parent="." instance=ExtResource("3_db")]
+[node name="DialogueBox" parent="." unique_id=1422717094 instance=ExtResource("3_db")]
 
-[node name="InteractPrompt" parent="." instance=ExtResource("4_ip")]
+[node name="InteractPrompt" parent="." unique_id=119412113 instance=ExtResource("4_ip")]
 
-[node name="GlitchOverlay" parent="." instance=ExtResource("5_glitch")]
+[node name="GlitchOverlay" parent="." unique_id=374070886 instance=ExtResource("5_glitch")]
