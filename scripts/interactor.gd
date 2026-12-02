@@ -35,6 +35,12 @@ func _process(_delta: float) -> void:
 		target_changed.emit(current_target)
 
 func _unhandled_input(event: InputEvent) -> void:
+	# Frozen = a cutscene, fade or sleep is playing. Pressing E then must not
+	# use doors or other objects behind it (it used to skip you back outside
+	# during Level 3's nightfall text). Hiding spots handle E themselves.
+	var owner_body := get_parent()
+	if owner_body and not owner_body.is_physics_processing():
+		return
 	if event.is_action_pressed("interact") and current_target:
 		current_target.interact(get_parent())
 		get_viewport().set_input_as_handled()

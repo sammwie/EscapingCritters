@@ -26,6 +26,18 @@ const ARENA_RECT := Rect2(382, 484, 420, 280)
 ## Which visit this is. The maze sets FIGHT before coming back.
 static var visit := Visit.OPENING
 
+## Black-screen story text after walking out through the vault, before the
+## credits. Edit these in the Inspector on the lair's root node.
+@export var ending_lines: PackedStringArray = [
+	"The vault door groans open.",
+	"There is no treasure inside. Only a second door, and a light you have never seen.",
+	"The sun that never set. The friends who said the same words every day.",
+	"Knows All built all of it to keep you happy, and to keep you here forever.",
+	"You step through anyway.",
+	"It is colder out here, and nothing is perfect. But it is real.",
+	"You escaped.",
+]
+
 @export var force_fight := false
 @export_file("*.tscn") var ending_scene_path := "res://credits.tscn"
 @export var explore_zoom := 3.5
@@ -214,8 +226,46 @@ func _on_exit(body: Node) -> void:
 	if _leaving or not _won or body != player:
 		return
 	_leaving = true
+	player.set_physics_process(false)
+	await _play_ending()
 	if ending_scene_path != "" and ResourceLoader.exists(ending_scene_path):
 		GameState.change_scene(ending_scene_path, "", 1.2)
+
+
+## Fades to black and shows ending_lines one at a time, in the same style as
+## the story's other black-screen text (Level 3 nightfall).
+func _play_ending() -> void:
+	var layer := CanvasLayer.new()
+	layer.layer = 50
+	add_child(layer)
+	var black := ColorRect.new()
+	black.color = Color(0.03, 0.03, 0.06, 0.0)
+	black.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	black.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(black)
+	var label := Label.new()
+	label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	label.offset_left = 160
+	label.offset_right = -160
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.add_theme_font_override("font", Level3Quest.FONT_REG)
+	label.add_theme_font_size_override("font_size", 28)
+	label.add_theme_color_override("font_color", Level3Quest.CREAM)
+	label.modulate.a = 0.0
+	layer.add_child(label)
+	var fade := create_tween()
+	fade.tween_property(black, "color:a", 1.0, 1.2)
+	await fade.finished
+	for line in ending_lines:
+		label.text = line
+		var tw := create_tween()
+		tw.tween_property(label, "modulate:a", 1.0, 0.6)
+		tw.tween_interval(1.4 + line.length() * 0.025)
+		tw.tween_property(label, "modulate:a", 0.0, 0.6)
+		await tw.finished
+	await get_tree().create_timer(0.6).timeout
 
 
 # ---------------------------------------------------------------- helpers
