@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dhureurolikr1"]
+
+[ext_resource type="Script" uid="uid://mpxqlo2hyf0k" path="res://scripts/ending_walk.gd" id="1_n83j6"]
+
+[node name="EndingWalk" type="Node2D" unique_id=1152634351]
+script = ExtResource("1_n83j6")
