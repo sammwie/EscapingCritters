@@ -5,14 +5,13 @@ extends Control
 const MENU_SCENE := "res://main_menu.tscn"
 
 # Each entry is one block on the page: a role heading and the people under it.
-# TODO: swap "Your Name Here" for the real team names.
 const SECTIONS := [
-	{"role": "Game Design", "names": ["Your Name Here"]},
-	{"role": "Programming", "names": ["Your Name Here", "Your Name Here", "Your Name Here"]},
-	{"role": "Pixel Art", "names": ["Your Name Here"]},
-	{"role": "Level Design", "names": ["Your Name Here"]},
-	{"role": "Writing", "names": ["Your Name Here"]},
-	{"role": "Made With", "names": ["Godot Engine", "LDtk Level Editor", "Silkscreen font by Jason Kottke"]},
+	{"role": "Programming", "names": ["Sameerah Islam", "Aradhana Pagadala", "Nayah Laurent"]},
+	{"role": "The Team", "names": ["Aradhana Pagadala", "Sameerah Islam", "Mehreen Jesani", "Nayah Laurent", "Ebadur Rehman", "Phat Thanh Do"]},
+	{"role": "Pixel Art", "names": ["Phat Thanh Do", "Mehreen Jesani", "Ebadur Rehman"]},
+	{"role": "Game Design", "names": ["The whole team"]},
+	{"role": "Level Design", "names": ["The whole team"]},
+	{"role": "Writing", "names": ["The whole team"]},
 ]
 
 func _ready() -> void:
@@ -20,8 +19,19 @@ func _ready() -> void:
 	%BackButton.pressed.connect(_on_back_pressed)
 	%BackButton.grab_focus()
 
+## Shown as one small line under the grid, so everything fits without scrolling.
+const MADE_WITH := "Made with Godot, LDtk and Silkscreen by Jason Kottke"
+
 func _build_entries() -> void:
 	var grid: Container = %Entries
+	var scroll := grid.get_parent()
+	var made := Label.new()
+	made.text = MADE_WITH.to_upper()
+	made.theme_type_variation = &"RoleLabel"
+	made.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	made.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	scroll.get_parent().add_child(made)
+	scroll.get_parent().move_child(made, scroll.get_index() + 1)
 	for section in SECTIONS:
 		var block := VBoxContainer.new()
 		block.size_flags_horizontal = Control.SIZE_EXPAND_FILL
