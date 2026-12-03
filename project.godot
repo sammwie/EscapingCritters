@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="EscapingCritters"
-run/main_scene="uid://cta8iw86o1fm"
+run/main_scene="uid://dg80rsoj2n5yo"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
@@ -26,6 +26,8 @@ SFX="*res://scripts/sfx.gd"
 
 window/size/viewport_width=1920
 window/size/viewport_height=1080
+window/size/mode=3
+window/size/borderless=true
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 

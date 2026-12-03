@@ -71,9 +71,9 @@ stretch_mode = 6
 [node name="ButtonList" type="VBoxContainer" parent="." unique_id=1354189989]
 layout_mode = 1
 offset_left = 120.0
-offset_top = 440.0
-offset_right = 213.0
-offset_bottom = 576.0
+offset_top = 520.0
+offset_right = 520.0
+offset_bottom = 896.0
 theme = SubResource("Theme_xoh7v")
 theme_override_constants/separation = 24
 
@@ -97,18 +97,30 @@ custom_minimum_size = Vector2(400, 76)
 layout_mode = 2
 text = "Credits"
 
-[node name="Label" type="Label" parent="." unique_id=1595242602]
+[node name="TitleLine1" type="Label" parent="." unique_id=1595242602]
 layout_mode = 1
 offset_left = 120.0
 offset_top = 150.0
-offset_right = 188.0
-offset_bottom = 199.0
+offset_right = 800.0
+offset_bottom = 270.0
 theme_override_colors/font_color = Color(1, 0.972549, 0.9098039, 1)
 theme_override_colors/font_shadow_color = Color(0.22745098, 0.15686275, 0.11764706, 1)
-theme_override_constants/line_spacing = 8
 theme_override_constants/shadow_offset_x = 6
 theme_override_constants/shadow_offset_y = 6
 theme_override_fonts/font = ExtResource("4_glbon")
 theme_override_font_sizes/font_size = 96
-text = "ESCAPING
-CRITTERS"
+text = "ESCAPING"
+
+[node name="TitleLine2" type="Label" parent="."]
+layout_mode = 1
+offset_left = 120.0
+offset_top = 260.0
+offset_right = 800.0
+offset_bottom = 380.0
+theme_override_colors/font_color = Color(1, 0.972549, 0.9098039, 1)
+theme_override_colors/font_shadow_color = Color(0.22745098, 0.15686275, 0.11764706, 1)
+theme_override_constants/shadow_offset_x = 6
+theme_override_constants/shadow_offset_y = 6
+theme_override_fonts/font = ExtResource("4_glbon")
+theme_override_font_sizes/font_size = 96
+text = "CRITTERS"
