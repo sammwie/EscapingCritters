@@ -64,6 +64,7 @@ func _ready() -> void:
 		visit = Visit.FIGHT
 	GameState.set_progress(4, GameState.corruption_stage)
 	SFX.set_level_mix(4)
+	SFX.play_lair_wind()
 	_add_backdrop()
 	map = Level4Map.new()
 	map.name = "Map"
@@ -107,6 +108,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			and event.is_action_pressed("interact"):
 		Dialogue.request_advance()
 		get_viewport().set_input_as_handled()
+
+func _exit_tree() -> void:
+	SFX.stop("lair_wind")
 
 
 # ---------------------------------------------------------------- trigger

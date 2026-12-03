@@ -24,8 +24,12 @@ const SOUNDS := {
 	"knowsall_grunt": "knowsall_grunt.mp3",
 	"knowsall_talk": "knowsall_talk.wav",
 	"knowsall_death": "knowsall_death.mp3",
+	"knowsall_whip": "whip.mp3",
+	"knowsall_weapon": "knowsall_weapon.mp3",
 	"final_fight": "final_fight.mp3",
 	"final_level_ambience": "final_level_ambience.wav",
+	"lair_wind": "wind woosh loop.ogg",
+	"outro": "outro.ogg",
 	"hit": "Fire 3.mp3",
 	"hit_minion": "hit_minion.wav",
 	"cat_1": "cat_meow_1.mp3",
@@ -84,7 +88,9 @@ func play(sound_name: String, loop := false, start_offset := 0.0) -> AudioStream
 		return null
 	var player := AudioStreamPlayer.new()
 	player.stream = stream
-	player.bus = "Music" if sound_name in ["cozy_level_1", "opening_music", "final_fight"] else "Ambience" if _is_ambience(sound_name) else "SFX"
+	if sound_name == "outro":
+		player.process_mode = Node.PROCESS_MODE_ALWAYS
+	player.bus = "Music" if sound_name in ["cozy_level_1", "opening_music", "final_fight", "outro"] else "Ambience" if _is_ambience(sound_name) else "SFX"
 	if sound_name == "outdoor_footsteps":
 		player.volume_db = -5.0
 	elif sound_name == "opening_music":
@@ -107,6 +113,8 @@ func play(sound_name: String, loop := false, start_offset := 0.0) -> AudioStream
 		player.volume_db = -12.0
 	elif sound_name == "final_level_ambience":
 		player.volume_db = -12.0
+	elif sound_name == "lair_wind":
+		player.volume_db = -18.0
 	elif sound_name in ["chicken_coop", "chicken_coop_outside"]:
 		player.volume_db = -7.0 if GameState.current_level == 2 else 5.0
 		if sound_name == "chicken_coop_outside":
@@ -228,17 +236,39 @@ func set_final_fight_music(active: bool) -> void:
 	_update_mix_buses()
 
 func play_final_level_ambience() -> void:
-	stop_ambience()
+	for sound_name in _loops.keys():
+		if _is_ambience(sound_name) and sound_name not in ["final_level_ambience", "lair_wind"]:
+			stop(sound_name)
 	_ambience_fraction = 1.0
 	_nightfall_gain = 1.0
 	_update_mix_buses()
 	play("final_level_ambience", true)
 
+func play_lair_wind() -> void:
+	_ambience_fraction = 1.0
+	_update_mix_buses()
+	play("lair_wind", true)
+
+func stop_lair_ambience() -> void:
+	stop("final_level_ambience")
+	stop("lair_wind")
+
+func set_outro_music(active: bool) -> void:
+	if active:
+		set_final_fight_music(false)
+		stop_ambience()
+		stop("cozy_level_1")
+		stop("opening_music")
+		play("outro", true)
+	else:
+		stop("outro")
+	_update_mix_buses()
+
 func set_sfx_volume() -> void:
 	_update_mix_buses()
 
 func _update_mix_buses() -> void:
-	var music_level := float(GameSettings.get_value("music")) * (1.0 if _final_fight_active else _music_fraction)
+	var music_level := float(GameSettings.get_value("music")) * (1.0 if _final_fight_active or _loops.has("outro") else _music_fraction)
 	var indoor_multiplier := 0.56 if _indoor_music else 1.0
 	var music_index := _ensure_bus("Music")
 	var music_volume := music_level * indoor_multiplier * _nightfall_gain
@@ -262,7 +292,7 @@ func _ensure_bus(bus_name: String) -> int:
 	return bus_index
 
 func _is_ambience(sound_name: String) -> bool:
-	return sound_name in STORY_AMBIENCE or sound_name in ["pond_ambience", "horror_wind", "pond_water", "pond_crossing", "final_level_ambience"]
+	return sound_name in STORY_AMBIENCE or sound_name in ["pond_ambience", "horror_wind", "pond_water", "pond_crossing", "final_level_ambience", "lair_wind"]
 
 func stop(sound_name: String) -> void:
 	var player := _loops.get(sound_name) as AudioStreamPlayer

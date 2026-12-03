@@ -39,7 +39,8 @@ var _owns_combat := true
 func begin(p_player: CharacterBody2D, p_boss: KnowsAllBoss, p_rect: Rect2) -> void:
 	var arriving_during_transition: bool = GameState.transition.busy
 	SFX.play_final_level_ambience()
-	get_parent().tree_exiting.connect(SFX.stop.bind("final_level_ambience"), CONNECT_ONE_SHOT)
+	SFX.play_lair_wind()
+	get_parent().tree_exiting.connect(SFX.stop_lair_ambience, CONNECT_ONE_SHOT)
 	SFX.play("level_3_done")
 	if intro_dialogue == null and ResourceLoader.exists(INTRO_PATH):
 		intro_dialogue = load(INTRO_PATH) as DialogueData
@@ -239,6 +240,7 @@ func _on_boss_defeated(at: Vector2) -> void:
 		return
 	_finished = true
 	SFX.set_final_fight_music(false)
+	SFX.stop("lair_wind")
 	combat.disable()
 	hud.hide_all()
 	create_tween().tween_property(_fence, "modulate:a", 0.0, 1.0)

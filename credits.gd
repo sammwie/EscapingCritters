@@ -55,6 +55,9 @@ func _build_entries() -> void:
 func _on_back_pressed() -> void:
 	get_tree().change_scene_to_file(MENU_SCENE)
 
+func _exit_tree() -> void:
+	SFX.set_outro_music(false)
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()

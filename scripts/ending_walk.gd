@@ -120,6 +120,7 @@ var _black: ColorRect
 
 
 func _ready() -> void:
+	SFX.set_outro_music(true)
 	var tex: Texture2D = load(map_path)
 	var size := tex.get_size()
 

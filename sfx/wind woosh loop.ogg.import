@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://buun5k0iwuj60"
+path="res://.godot/imported/wind woosh loop.ogg-8231061ff463f26b61ef7f9970454305.oggvorbisstr"
+
+[deps]
+
+source_file="res://sfx/wind woosh loop.ogg"
+dest_files=["res://.godot/imported/wind woosh loop.ogg-8231061ff463f26b61ef7f9970454305.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

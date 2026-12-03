@@ -348,6 +348,7 @@ func _update_ring(delta: float) -> void:
 		var d := target.global_position.distance_to(global_position)
 		if absf(d - _ring_r) <= 6.0:
 			_ring_hit = true
+			KnowsAllTentacle.play_weapon_warning()
 			_hurt_player()
 	if _ring_r > arena.size.length():
 		_ring_r = -1.0
@@ -397,6 +398,7 @@ func _phase_change() -> void:
 
 func _die() -> void:
 	SFX.set_final_fight_music(false)
+	SFX.stop("lair_wind")
 	SFX.play("knowsall_death")
 	_stop_attacks()
 	mode = Mode.DEAD

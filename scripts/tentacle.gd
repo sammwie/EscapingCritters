@@ -10,6 +10,8 @@ enum Kind { SLAM, BAR }
 const WARN := Color(0.62, 0.18, 0.78)
 const BODY := Color(0.2, 0.08, 0.28)
 const HOLD := 0.35
+static var _last_whip_frame := -1
+static var _last_weapon_frame := -1
 
 var kind := Kind.SLAM
 var radius := 22.0
@@ -20,6 +22,7 @@ var from_global := Vector2.ZERO
 
 var _t := 0.0
 var _struck := false
+var _warned := false
 
 static func slam(parent: Node, boss_pos: Vector2, at: Vector2, p_player: Node2D, tele: float, rad := 22.0) -> KnowsAllTentacle:
 	var t := KnowsAllTentacle.new()
@@ -50,22 +53,38 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	_t += delta
+	if not _struck and _t < telegraph and not _warned and _player_in_range():
+		_warned = true
+		play_weapon_warning()
 	if not _struck and _t >= telegraph:
 		_strike()
 	elif _struck and _t >= telegraph + HOLD:
 		queue_free()
 	queue_redraw()
 
+static func play_weapon_warning() -> void:
+	var warning_frame := Engine.get_physics_frames()
+	if warning_frame != _last_weapon_frame:
+		_last_weapon_frame = warning_frame
+		SFX.play("knowsall_weapon")
+
+func _player_in_range() -> bool:
+	if not is_instance_valid(player):
+		return false
+	if kind == Kind.SLAM:
+		return player.global_position.distance_to(global_position) <= radius
+	return Rect2(global_position - bar_size / 2.0, bar_size).has_point(player.global_position)
+
 func _strike() -> void:
 	_struck = true
 	if player == null or not is_instance_valid(player):
 		return
-	var p := player.global_position
-	var inside := false
-	if kind == Kind.SLAM:
-		inside = p.distance_to(global_position) <= radius
-	else:
-		inside = Rect2(global_position - bar_size / 2.0, bar_size).has_point(p)
+	# Simultaneous tentacles share one cue, so volleys do not stack the audio.
+	var strike_frame := Engine.get_physics_frames()
+	if strike_frame != _last_whip_frame:
+		_last_whip_frame = strike_frame
+		SFX.play("knowsall_whip")
+	var inside := _player_in_range()
 	CameraShake.go(player.get_node_or_null("Camera2D") as Camera2D, 2.5, 0.2)
 	if inside:
 		var combat := player.get_node_or_null("PlayerCombat") as PlayerCombat
